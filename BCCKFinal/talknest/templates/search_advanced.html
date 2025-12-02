@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="advanced-search-container">
+  <h2 class="title">Tìm kiếm nâng cao</h2>
+
+  <form method="get" class="advanced-search-form">
+
+    <div class="form-group">
+      <label for="keyword">Từ khóa:</label>
+      <input type="text" id="keyword" name="keyword"
+             placeholder="Nhập từ khóa..." value="{{ keyword }}">
+    </div>
+
+    <div class="form-group">
+      <label for="user">Người đăng:</label>
+      <input type="text" id="user" name="user"
+             placeholder="Tên người dùng..." value="{{ user }}">
+    </div>
+
+    <div class="form-group date-group">
+      <div>
+        <label for="before">Trước ngày:</label>
+        <input type="date" id="before" name="before" value="{{ before }}">
+      </div>
+      <div>
+        <label for="after">Sau ngày:</label>
+        <input type="date" id="after" name="after" value="{{ after }}">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="topic">Chủ đề:</label>
+      <select id="topic" name="topic">
+        <option value="">Tất cả chủ đề</option>
+        {% for t in topics %}
+          <option value="{{ t.topic_id }}"
+                  {% if t.topic_id|stringformat:"s" == topic %}selected{% endif %}>
+            {{ t.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="btn-group">
+      <button type="submit" class="btn-search">Tìm</button>
+      <a href="{% url 'home' %}" class="btn-cancel">Quay lại</a>
+    </div>
+
+  </form>
+</div>
+
+<link rel="stylesheet" href="{% static 'search.css' %}">
+
+
+{# chỉ hiển thị phần kết quả khi user đã bấm Tìm #}
+{% if keyword or user or before or after or topic %}
+
+<div class="search-results-container">
+
+  {# ==== TAB MENU ==== #}
+  <div class="search-tabs">
+    <a href="?keyword={{ keyword }}&user={{ user }}&before={{ before }}&after={{ after }}&topic={{ topic }}&type=posts"
+       class="tab {% if active_tab == 'posts' %}active{% endif %}">
+      Bài đăng
+    </a>
+    <a href="?keyword={{ keyword }}&user={{ user }}&before={{ before }}&after={{ after }}&topic={{ topic }}&type=topics"
+       class="tab {% if active_tab == 'topics' %}active{% endif %}">
+      Chủ đề
+    </a>
+    <a href="?keyword={{ keyword }}&user={{ user }}&before={{ before }}&after={{ after }}&topic={{ topic }}&type=comments"
+       class="tab {% if active_tab == 'comments' %}active{% endif %}">
+      Bình luận
+    </a>
+    <a href="?keyword={{ keyword }}&user={{ user }}&before={{ before }}&after={{ after }}&topic={{ topic }}&type=media"
+       class="tab {% if active_tab == 'media' %}active{% endif %}">
+      Phương tiện
+    </a>
+
+    <a href="?keyword={{ keyword }}&user={{ user }}&before={{ before }}&after={{ after }}&topic={{ topic }}&sort={{ sort }}&type=users"
+       class="tab {% if active_tab == 'users' %}active{% endif %}">
+        Người dùng
+    </a>
+  </div>
+
+  {# ==== SORT BAR ==== #}
+  <form method="get" class="sort-bar">
+    <input type="hidden" name="keyword" value="{{ keyword }}">
+    <input type="hidden" name="user" value="{{ user }}">
+    <input type="hidden" name="before" value="{{ before }}">
+    <input type="hidden" name="after" value="{{ after }}">
+    <input type="hidden" name="topic" value="{{ topic }}">
+    <input type="hidden" name="type" value="{{ active_tab }}">
+
+    <select name="sort" class="form-select" style="width:200px; margin-bottom:20px;">
+      <option value="">Sắp xếp theo...</option>
+      <option value="newest"  {% if sort == "newest" %}selected{% endif %}>Mới nhất</option>
+      <option value="oldest"  {% if sort == "oldest" %}selected{% endif %}>Cũ nhất</option>
+      <option value="popular" {% if sort == "popular" %}selected{% endif %}>Phổ biến nhất</option>
+    </select>
+    <button class="btn-search" style="padding:6px 14px; margin-left:10px;">Lọc</button>
+  </form>
+
+  <div class="search-results mt-4">
+
+    {% if results %}
+
+      {# ================= TAB BÀI ĐĂNG ================= #}
+      {% if active_tab == "posts" %}
+        {% for p in results %}
+          <div class="post-item clickable"
+               onclick="window.location='{% url 'post_detail' p.id %}'">
+            <div class="post-top">
+              {% if p.topic %}{{ p.topic.name }} · {% endif %}
+              {{ p.created_at|date:"d/m/Y" }}
+            </div>
+            <h3 class="post-title">{{ p.title }}</h3>
+            <p class="post-content">
+              {{ p.content|striptags|truncatechars:160|safe }}
+            </p>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {# ================= TAB CHỦ ĐỀ ================= #}
+      {% if active_tab == "topics" %}
+        {% for t in results %}
+          <div class="community-item clickable"
+               onclick="window.location='{% url 'topic_detail' t.topic_id %}'">
+            {% if t.logo %}
+              <img src="{{ t.logo.url }}" class="community-logo">
+            {% endif %}
+            <div>
+              <h3>{{ t.name }}</h3>
+              <p>{{ t.description|truncatechars:150 }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {# ================= TAB BÌNH LUẬN ================= #}
+      {% if active_tab == "comments" %}
+        {% for c in results %}
+          <div class="search-card comment-card">
+            <div class="search-meta mb-1">
+              u/{{ c.user.username }} • {{ c.created_at|date:"d/m/Y H:i" }}
+              {% if c.post %}
+                • trong
+                <a href="{% url 'post_detail' c.post.id %}" class="link-underline">
+                  {{ c.post.title|truncatechars:60 }}
+                </a>
+              {% endif %}
+            </div>
+            <div class="search-comment-content">
+              {{ c.content|truncatechars:180 }}
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {# ================= TAB PHƯƠNG TIỆN ================= #}
+      {% if active_tab == "media" %}
+        <div class="media-grid">
+          {% for p in results %}
+            {% if p.media_file %}
+              <div class="media-card clickable"
+                   onclick="window.location='{% url 'post_detail' p.id %}'">
+                <img src="{{ p.media_file.url }}" class="media-img" alt="media">
+                <div class="media-info">
+                  {% if p.topic %}
+                    <span class="media-topic">{{ p.topic.name }}</span>
+                  {% endif %}
+                  <p class="media-title">{{ p.title }}</p>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      {# ================= TAB NGƯÒI DÙNG ================= #}
+      {% if active_tab == "users" %}
+          {% for u in results %}
+              <div class="user-item clickable"
+                    onclick="window.location='/profile/{{ u.id }}/'">
+                    <img src="{{ u.user_profile.avatar_url.url }}" class="user-avatar">
+                    <div>
+                        <h3>{{ u.username }}</h3>
+                    </div>
+
+              </div>
+          {% endfor %}
+      {% endif %}
+    {% else %}
+      <p>Không tìm thấy kết quả nào</p>
+    {% endif %}
+
+  </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

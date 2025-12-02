@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4" style="max-width: 700px;">
+    <h3 class="fw-bold mb-3 text-orange">Chỉnh sửa topic</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Tên topic -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Tên topic</label>
+            {{ form.name }}
+        </div>
+
+        <!-- Mô tả -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Mô tả</label>
+            {{ form.description }}
+        </div>
+
+        <!-- Logo -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Logo hiện tại</label><br>
+            {% if topic.logo %}
+                <img src="{{ topic.logo.url }}" width="80" class="rounded mb-2 border">
+            {% endif %}
+            <div class="mt-2">
+                {{ form.logo }}
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Banner hiện tại</label><br>
+            {% if topic.banner %}
+                <img src="{{ topic.banner.url }}" class="rounded mb-2 border" width="220">
+            {% endif %}
+            <div class="mt-2">
+                {{ form.banner }}
+            </div>
+        </div>
+
+        <!-- Nút -->
+        <button class="btn btn-orange px-4">Lưu thay đổi</button>
+        <a href="{% url 'topic_detail' topic.topic_id %}" class="btn btn-outline-secondary ms-2">
+            Hủy
+        </a>
+    </form>
+
+</div>
+
+<style>
+.text-orange {
+    color: #ff6b1a !important;
+}
+.btn-orange {
+    background: #ff6b1a !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600;
+    border-radius: 10px;
+}
+.btn-orange:hover {
+    background: #e65c00 !important;
+}
+</style>
+
+{% endblock %}

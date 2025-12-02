@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+{# 💥 CSS ĐỂ LÀM GIAO DIỆN SANG VÀ DÙNG MÀU THƯƠNG HIỆU #}
+<style>
+    /* Đảm bảo nội dung luôn được căn giữa và có max-width */
+    .drafts-list-container {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+
+    /* Thiết kế card nháp */
+    .draft-item {
+        background: #fff;
+        padding: 15px 20px;
+        border-left: 4px solid var(--orange); /* Dùng màu cam thương hiệu */
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: transform 0.15s ease;
+    }
+
+    .draft-item:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .draft-info {
+        flex-grow: 1;
+    }
+
+    .draft-title {
+        font-weight: 600;
+        font-size: 1.15rem;
+        color: var(--text, #333);
+        text-decoration: none;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    /* Tag nháp */
+    .draft-tag {
+        background-color: #ff6b1a; /* Màu cam chính */
+        color: white;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+
+    .draft-meta {
+        font-size: 0.8rem;
+        color: var(--muted, #666);
+    }
+
+    /* Nút Sửa Nháp */
+    .btn-edit-draft {
+        background: #ff4500; /* Cam nổi bật */
+        color: white;
+        padding: 6px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+
+    .btn-edit-draft:hover {
+        background: #e63e00;
+    }
+
+    /* Nút Đăng bài (Primary button) */
+    .btn-publish-draft {
+        background-color: #0079d3 !important; /* Màu xanh nổi bật */
+        border: none !important;
+        color: #fff !important;
+        padding: 6px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+    .btn-publish-draft:hover {
+        background-color: #005999 !important;
+    }
+</style>
+
+<div class="drafts-list-container">
+
+    <h1 class="mb-2">Bài viết nháp của bạn</h1>
+    <p class="text-muted mb-4">Đây là tất cả các bài viết bạn đã lưu nháp, chưa công bố.</p>
+
+    {% if draft_posts %}
+        {% for post in draft_posts %}
+            <div class="draft-item">
+                <div class="draft-info">
+
+                    {# 1. TIÊU ĐỀ (Làm link chính để sửa) #}
+                    <a href="{% url 'edit_post' post.id %}" class="draft-title">
+                        <span class="draft-tag">NHÁP</span>
+                        {{ post.title|default:"(Không có tiêu đề)" }}
+                    </a>
+
+                    {# 2. METADATA #}
+                    <div class="draft-meta">
+                        Lưu cuối: {{ post.created_at|date:"H:i d/m/Y" }}
+                        {% if post.topic %}
+                            • Chủ đề: r/{{ post.topic.name }}
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="draft-actions d-flex gap-2 align-items-center">
+
+                    {# 1. NÚT XÓA NHÁP #}
+                    <button type="button"
+                            class="btn btn-sm btn-outline-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteDraftModal{{ post.id }}">
+                        Xóa
+                    </button>
+
+                    {# 2. NÚT ĐĂNG BÀI (PUBLISH) #}
+                    <form method="POST" action="{% url 'publish_draft' post.id %}" class="mb-0">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn-publish-draft btn-sm"
+                                onclick="return confirm('Bạn chắc chắn muốn ĐĂNG bài viết này ngay bây giờ?');">
+                            Đăng bài
+                        </button>
+                    </form>
+
+                    {# 3. NÚT SỬA NHÁP (Liên kết thường) #}
+                    <a href="{% url 'edit_post' post.id %}" class="btn-edit-draft btn-sm">
+                        Sửa nháp
+                    </a>
+
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info mt-3" role="alert">
+            Bạn chưa có bài nháp nào được lưu.
+        </div>
+    {% endif %}
+
+</div>
+{# 💥 MODAL XÁC NHẬN XÓA BẢN NHÁP #}
+{% for post in draft_posts %}
+<div class="modal fade" id="deleteDraftModal{{ post.id }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header bg-light border-0">
+        <h5 class="modal-title fw-bold text-danger">Xóa Bản Nháp</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p>Bạn có chắc chắn muốn **xóa vĩnh viễn** bản nháp này không?</p>
+        <p class="small text-muted">Hành động này không thể hoàn tác!</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+
+        {# FORM GỌI HÀM DELETE_DRAFT #}
+        <form method="POST" action="{% url 'delete_draft' post.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger px-4">Xóa Vĩnh Viễn</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

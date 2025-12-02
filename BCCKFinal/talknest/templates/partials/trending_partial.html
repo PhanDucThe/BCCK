@@ -1,0 +1,23 @@
+<style>
+.trending-link {
+    text-decoration: none;    /* bỏ gạch chân */
+    color: #000;              /* màu chữ bình thường */
+    font-weight: 500;
+    display: inline-block;
+}
+
+.trending-link:hover {
+    color: #ff6600;           /* sáng lên khi hover */
+    text-decoration: none;    /* KHÔNG gạch chân khi hover */
+}
+</style>
+
+<div class="trending-list">
+    {% for post in trending_posts %}
+        <div class="trending-item" style="margin-bottom: 6px;">
+            <a href="{% url 'post_detail' post.id %}" class="trending-link">
+                🔥 {{ post.title }} ({{ post.upvotes_count }} up)
+            </a>
+        </div>
+    {% endfor %}
+</div>

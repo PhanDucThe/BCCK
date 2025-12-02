@@ -1,0 +1,321 @@
+{% load static %}
+{# talknest/templates/components/post_card.html #}
+
+<div class="post-card shadow-sm rounded-4 mb-4 p-3 bg-white border"
+     onclick="window.location.href='{% url 'post_detail' post.id %}'"
+     style="cursor: pointer;">
+
+  <div class="d-flex justify-content-between align-items-start"
+       onclick="event.stopPropagation()">
+    {# ... code header giữ nguyên ... #}
+    <div class="d-flex align-items-center">
+      <div class="user-avatar bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-2"
+           style="width:36px;height:36px;">
+        {{ post.user.username|slice:":1" }}
+      </div>
+
+      <div>
+        <span class="fw-semibold">{{ post.user.username }}</span>
+        <span class="text-muted small">• {{ post.created_at|timesince }} trước </span>
+      </div>
+    </div>
+
+            {% if request.user == post.user %}
+            <a class="dropdown-item"></a>
+              <button class="btn btn-light btn-sm rounded-circle"
+                      data-bs-toggle="dropdown">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3"
+                  onclick="event.stopPropagation()"> {# Thêm onclick stop propagation #}
+                <li><a class="dropdown-item" href="{% url 'edit_post' post.id %}">Chỉnh sửa</a></li>
+                <li>
+                  <button class="dropdown-item text-danger"
+                          data-bs-toggle="modal"
+                          data-bs-target="#deletePostModal{{ post.id }}"
+                          onclick="event.stopPropagation()"> {# Thêm onclick stop propagation #}
+                    Xóa bài viết
+                  </button>
+                </li><hr class="dropdown-divider">
+                  <li>
+                      {% endif %}
+                      {# 2. NÚT LƯU BÀI VIẾT (HIỆN CHO MỌI NGƯỜI ĐÃ ĐĂNG NHẬP) #}
+                {% if user.is_authenticated %}
+                <li>
+          <button class="dropdown-item btn-dropdown-save"
+                  id="dropdown-save-{{ post.id }}"
+                  data-id="{{ post.id }}"
+                  data-saved="{{ post.is_saved|yesno:'true,false' }}">
+              {% if post.is_saved %}Bỏ lưu bài viết{% else %}Lưu bài viết{% endif %}
+          </button>
+        </li>
+            {% endif %}
+    </div>
+
+  {% if post.title %}
+    <h5 class="fw-bold mt-2 mb-2" onclick="event.stopPropagation()">
+      {{ post.title }}
+    </h5>
+  {% endif %}
+
+  {% if post.content %}
+  <div class="post-content text-dark mb-2 content-box" onclick="event.stopPropagation()">
+
+      <div class="short-text">
+          {{ post.content|safe|striptags|truncatechars:150 }}
+          {% if post.content|striptags|length > 150 %}
+              <span class="toggle-readmore text-readmore ms-1">Xem thêm</span>
+          {% endif %}
+      </div>
+
+      <div class="full-text d-none">
+          {{ post.content|safe }}
+          <span class="toggle-readmore text-readmore ms-1">Thu gọn</span>
+      </div>
+
+  </div>
+  {% endif %}
+
+  {% if post.media_file %}
+<div class="post-media-wrapper mt-2" onclick="event.stopPropagation()">
+
+    {% if not ".mp4" in post.media_file.url|lower %}
+    <div class="post-media-background"
+         style="background-image: url('{{ post.media_file.url }}');"></div>
+    {% endif %}
+
+        {% if ".mp4" in post.media_file.url|lower %}
+            <video controls class="post-media-main" preload="metadata"
+                style="position: absolute !important; height: 100% !important; width: 100% !important; object-fit: contain !important; min-height: 0 !important; border-radius: 12px !important;">
+                <source src="{{ post.media_file.url }}" type="video/mp4">
+            </video>
+        {% else %}
+            {# 💥 THẺ ẢNH: Kích hoạt Modal Lightbox và chặn lan truyền click #}
+            <a href="#"
+               data-bs-toggle="modal"
+               data-bs-target="#mediaModal{{ post.id }}"
+               onclick="event.stopPropagation()"
+               style="cursor: pointer; position: absolute !important; height: 100% !important; width: 100% !important; z-index: 3;">
+                <img src="{{ post.media_file.url }}"
+                     class="post-media-main"
+                     alt="Post media"
+                     style="position: absolute !important; height: 100% !important; width: 100% !important; object-fit: contain !important; min-height: 0 !important; border-radius: 12px !important;">
+            </a>
+        {% endif %}
+</div>
+{% endif %}
+  {% if post.link %}
+    <p class="mt-2 mb-0" onclick="event.stopPropagation()">
+      <a href="{{ post.link }}" target="_blank" rel="noopener noreferrer">{{ post.link }}</a>
+    </p>
+  {% endif %}
+
+
+      <!-- NÚT TƯƠNG TÁC -->
+    <div class="mt-3 d-flex align-items-center gap-2" onclick="event.stopPropagation()">
+      <div class="d-flex align-items-center gap-2">
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'vote_post' post.id %}" class="d-flex align-items-center gap-2 mb-0">
+          {% csrf_token %}
+          <button type="submit" name="value" value="up" class="btn-pill-action btn-like btn-like">
+            <i class="fa-solid fa-thumbs-up"></i>
+            <span>{{ post.upvotes_count }}</span>
+          </button>
+
+          <button type="submit" name="value" value="down" class="btn-pill-action btn-like btn-dislike">
+            <i class="fa-solid fa-thumbs-down"></i>
+            <span>{{ post.downvotes_count }}</span>
+          </button>
+        </form>
+
+        <a href="{% url 'post_detail' post.id %}#comments" class="btn-pill-action btn-like btn-comment ms-2">
+          <i class="fa-regular fa-comment"></i>
+          <span>{{ post.comments.count }}</span>
+        </a>
+
+        <div class="share-wrapper">
+          <a class="btn-pill-action btn-like btn-share"
+             data-url="{% url 'post_detail' post.id %}">
+             <i class="fa-solid fa-share"></i> Chia sẻ
+          </a>
+          <div class="share-menu d-none">
+            <div class="share-item share-facebook">
+              <i class="fa-brands fa-facebook"></i>
+              <span>Chia sẻ Facebook</span>
+            </div>
+            <div class="share-item share-zalo">
+              <img src="{% static 'talknest/images/zalo.png' %}"
+                   style="width:20px; height:20px; object-fit:contain; margin-top:-2px;">
+              <span>Chia sẻ Zalo</span>
+            </div>
+            <div class="share-item share-copy">
+              <i class="fa-solid fa-link"></i>
+              <span>Sao chép liên kết</span>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <small class="text-muted ms-2">
+          <a href="{% url 'login' %}">Đăng nhập</a> để tương tác bài viết.
+        </small>
+      {% endif %}
+    </div>
+
+<!-- ⭐⭐⭐ THÊM NÚT BÁO CÁO TẠI ĐÂY ⭐⭐⭐ -->
+<div class="d-flex align-items-center">
+    {% if user.is_authenticated %}
+    <button type="button"
+            class="btn-report"
+            data-bs-toggle="modal"
+            data-bs-target="#reportPostModal{{ post.id }}">
+      Báo cáo
+    </button>
+  {% else %}
+    <small class="text-muted">
+      <a href="{% url 'login' %}">Đăng nhập</a> để báo cáo bài viết.
+    </small>
+  {% endif %}
+</div>
+<!-- ⭐⭐⭐ END NÚT BÁO CÁO ⭐⭐⭐ -->
+</div>
+  </div>  <!-- END post-card -->
+
+<!-- ⭐⭐⭐ MODAL BÁO CÁO ⭐⭐⭐ -->
+<div class="modal fade" id="reportPostModal{{ post.id }}" tabindex="-1"
+     aria-labelledby="reportPostLabel{{ post.id }}" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header bg-light border-0">
+        <h5 class="modal-title fw-bold" id="reportPostLabel{{ post.id }}">
+          Báo cáo bài viết
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+      </div>
+
+      <form method="post" action="{% url 'report_post' post.id %}">
+        {% csrf_token %}
+        <div class="modal-body">
+
+          <p class="small text-muted mb-2">
+            Hãy chọn lý do bạn cho rằng bài viết này vi phạm:
+          </p>
+
+          <div class="mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonSpam{{ post.id }}" value="spam" checked>
+              <label class="form-check-label" for="reasonSpam{{ post.id }}">
+                Spam / Quảng cáo
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonOffensive{{ post.id }}" value="offensive">
+              <label class="form-check-label" for="reasonOffensive{{ post.id }}">
+                Ngôn từ thù ghét / xúc phạm
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonNsfw{{ post.id }}" value="nsfw">
+              <label class="form-check-label" for="reasonNsfw{{ post.id }}">
+                Nội dung nhạy cảm / người lớn
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonWrong{{ post.id }}" value="wrong_community">
+              <label class="form-check-label" for="reasonWrong{{ post.id }}">
+                Sai chủ đề / sai cộng đồng
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonOther{{ post.id }}" value="other">
+              <label class="form-check-label" for="reasonOther{{ post.id }}">
+                Lý do khác
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small" for="detail{{ post.id }}">
+              Mô tả thêm (tuỳ chọn)
+            </label>
+            <textarea class="form-control" id="detail{{ post.id }}"
+                      name="detail" rows="3"
+                      placeholder="Bạn có thể mô tả chi tiết hơn về vi phạm..."></textarea>
+          </div>
+
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn tn-btn-secondary" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-report-submit">Gửi báo cáo</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- ⭐⭐⭐ END MODAL ⭐⭐⭐ -->
+
+{% if post.media_file and not ".mp4" in post.media_file.url|lower %}
+<div class="modal fade" id="mediaModal{{ post.id }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-body p-0 d-flex justify-content-center align-items-center position-relative">
+
+        {# 💥 MENU THAO TÁC DROP DOWN (...) - Góc trên bên phải, đã fix lỗi chồng chéo #}
+        <div class="dropdown position-absolute" style="top: 1.5rem; right: 5.5rem; z-index: 1055;">
+
+            <button class="btn btn-dark btn-sm rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.4);"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+
+            <ul class="dropdown-menu dropdown-menu-dark shadow-lg border-0 rounded-3 dropdown-menu-end">
+                <li><a href="{{ post.media_file.url }}" download="{{ post.id }}_image.jpg" class="dropdown-item d-flex align-items-center gap-2"><i class="fa-solid fa-download" style="width: 1rem;"></i> Lưu ảnh</a></li>
+                {% if request.user == post.user %}
+                <li><button type="button" class="dropdown-item text-danger d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#confirmDeleteMediaModal{{ post.id }}"><i class="fa-solid fa-trash" style="width: 1rem;"></i> Xóa ảnh</button></li>
+                {% endif %}
+            </ul>
+        </div>
+
+        {# Nút đóng modal (Dấu X) #}
+        <button type="button" class="btn-close btn-close-white position-absolute"
+                data-bs-dismiss="modal" aria-label="Close"
+                style="top: 1.5rem; right: 1.5rem; z-index: 1056; filter: drop-shadow(0 0 2px black);"></button>
+
+        {# Hiển thị ảnh kích thước lớn #}
+        <img src="{{ post.media_file.url }}" class="img-fluid" style="max-height: 90vh;" alt="Post Media Large">
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+
+{% if request.user == post.user %}
+<div class="modal fade" id="confirmDeleteMediaModal{{ post.id }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header bg-light border-0">
+        <h5 class="modal-title fw-bold">Xác nhận xóa ảnh</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p>Bạn có chắc chắn muốn xóa ảnh này khỏi bài viết không?</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+        <form method="POST" action="{% url 'delete_post_media' post.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger px-4">Xóa</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

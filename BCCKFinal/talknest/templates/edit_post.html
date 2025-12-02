@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="create-post-container">
+  <h2 class="fw-bold">Chỉnh sửa bài viết</h2>
+
+  {# 💥 THÊM id="post-edit-form" cho form #}
+  <form method="POST" enctype="multipart/form-data" id="post-edit-form">
+    {% csrf_token %}
+    {{ form.media }}
+      {{ form.topic }}
+
+    <div class="form-group mb-2">
+      <label for="topic">Chủ đề</label>
+      <input type="text"
+             class="form-control-plaintext bg-light px-2 py-1 rounded-3 text-dark small"
+             value="{{ post.topic.name }}"
+             readonly
+             style="width: auto; min-width: 120px;">
+    </div>
+
+    <div class="form-group mb-2">
+      <label for="title">Tiêu đề</label>
+      {{ form.title }}
+    </div>
+
+    <div class="form-group mb-2">
+      <label for="content">Nội dung</label>
+      {{ form.content }}
+    </div>
+
+
+{# 💥 PHẦN MEDIA ĐÃ SỬA: HIỂN THỊ PREVIEW TRỰC QUAN #}
+<div class="form-group mb-2">
+  <label for="media_file">Ảnh/Video</label>
+
+  {% if post.media_file %}
+    {# 💥 HIỂN THỊ PREVIEW TRỰC QUAN #}
+    <div class="current-media-preview p-3 border rounded-3 mb-2">
+        <p class="mb-2 fw-semibold small text-muted">File hiện tại:</p>
+
+        {% with post.media_file.name|lower|slice:"-4:" as ext %}
+            {# Hiển thị Video #}
+            {% if ext == ".mp4" or ext == ".mov" or ext == ".ogg" or ext == ".webm" %}
+                <video controls style="max-width: 100%; max-height: 250px; border-radius: 8px;">
+                    <source src="{{ post.media_file.url }}">
+                </video>
+            {% else %}
+                {# Hiển thị Ảnh #}
+                <img src="{{ post.media_file.url }}" alt="Media Preview"
+                     style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto;">
+            {% endif %}
+        {% endwith %}
+  </div>
+  {% endif %}
+
+  {# 💥 TRƯỜNG INPUT FILE MỚI (Dùng để thay thế file cũ hoặc tải mới) #}
+  <label for="{{ form.media_file.id_for_label }}" class="small">
+      {% if post.media_file %} Chọn file MỚI (thay thế file trên): {% else %} Tải lên file mới: {% endif %}
+  </label>
+
+  {# 🚨 SỬA LỖI LẶP: Dùng input thủ công để loại bỏ text 'Currently' và link cũ #}
+  <input type="file" name="{{ form.media_file.name }}" id="{{ form.media_file.id_for_label }}" class="form-control">
+
+
+    {% if form.errors %}
+<div class="alert alert-danger mt-2">
+    {{ form.errors }}
+</div>
+{% endif %}
+</div>
+{# 💥 KẾT THÚC PHẦN MEDIA ĐÃ SỬA #}
+
+    <div class="form-group mb-2">
+      <label for="link">Liên kết (nếu có)</label>
+      {{ form.link }}
+    </div>
+
+    {% if form.errors %}
+<div class="alert alert-danger mt-2">
+    {{ form.errors }}
+</div>
+{% endif %}
+
+    <div class="d-flex justify-content-end gap-2 mt-3">
+
+      {# 1. NÚT HỦY #}
+      <a href="#"
+                   onclick="event.preventDefault(); window.history.back();"
+         class="btn btn-cancel-small">
+        Hủy
+      </a>
+
+      {# 2. NÚT ĐĂNG BÀI (CHỈ HIỆN KHI LÀ NHÁP) #}
+      {% if post.is_draft %}
+      <button type="submit"
+              class="btn btn-primary"
+              name="action_type"
+              value="publish">
+        Đăng bài
+      </button>
+      {% endif %}
+
+      {# 3. NÚT LƯU THAY ĐỔI (Dùng cho cả nháp và bài đã đăng) #}
+      <button type="submit"
+              class="btn btn-save-small"
+              name="action_type"
+              value="save">
+        Lưu thay đổi
+      </button>
+
+    </div>
+  </form>
+</div>
+
+<style>
+  .create-post-container {
+    max-width: 700px;
+    margin: 5px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .form-control {
+    height: 32px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+  }
+
+  .cke_contents {
+    height: 130px !important;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+
+  /* ---------- STYLE NÚT SỬA ---------- */
+  .btn-save-small {
+    background: #ff6b1a !important; /* màu cam */
+    border: none !important;
+    padding: 6px 18px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600;
+    border-radius: 8px !important;
+    color: #fff !important;
+    transition: 0.25s;
+  }
+
+  /* Thêm style cho nút Đăng bài (Primary button) */
+  .btn-primary {
+    background-color: #0079d3 !important; /* Màu xanh nổi bật */
+    border: none !important;
+    color: #fff !important;
+    padding: 6px 18px !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    font-size: 0.85rem !important;
+  }
+
+  .btn-save-small:hover {
+    background: #ff8533 !important;
+  }
+
+  .btn-cancel-small {
+    background: #e5e7eb !important;
+    border: none !important;
+    color: #333 !important;
+    padding: 6px 18px !important;
+    font-size: 0.85rem !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    transition: 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-cancel-small:hover {
+    background: #d5d6d8 !important;
+  }
+    .current-media-preview {
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+  }
+  .current-media-preview img,
+  .current-media-preview video {
+      display: block;
+      margin: 0 auto;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quy tắc Talknest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+
+<body>
+  <!-- Top bar: Visit Talknest -->
+  <nav class="topbar">
+    <div class="container">
+      <div class="brand">
+        <img src="{% static 'talknest/images/logo.png' %}" class="brand-logo" alt="Talknest">
+      </div>
+      <!-- Nếu bạn có tên URL trang chủ thì dùng: {% url 'home' %} -->
+      <a class="btn primary" href="/">Visit Talknest</a>
+    </div>
+  </nav>
+
+  <!-- Hero màu cam -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1>Quy tắc Talknest</h1>
+    </div>
+  </section>
+
+  <!-- Layout 2 cột -->
+  <main class="container layout">
+    <aside class="side">
+      <nav class="sidenav">
+        <a href="#quytac">Quy tắc</a>
+        <a href="#thucthi">Thực thi</a>
+      </nav>
+    </aside>
+
+
+        <article class="content rules-page">
+  <!-- Tiêu đề trang -->
+  <section id="quytac" class="page-title">
+    <h1>Quy tắc</h1>
+  </section>
+  <!-- Quy Tắc Sections -->
+  <section id="quytac1" class="rule">
+    <h2>Quy tắc 1</h2>
+    <p>Ứng xử văn minh và lịch thiệp. Talknest là nơi xây dựng các cộng đồng và sự gắn kết, không phải chỗ tấn công những nhóm người yếu thế hay dễ bị tổn thương. Mọi người đều có quyền sử dụng Talknest mà không bị quấy rối, bắt nạt và đe dọa bạo lực. Các cộng đồng và người dùng kích động bạo lực hoặc cổ xúy sự thù hận dựa trên nhận dạng hoặc điểm yếu đều sẽ bị cấm.</p>
+  </section>
+
+  <section id="quytac2" class="rule">
+    <h2>Quy tắc 2</h2>
+    <p>Tuân thủ các quy tắc của cộng đồng. Tham gia một cách đúng mực vào các cộng đồng mà bạn thực sự quan tâm, đồng thời không spam hay tham gia vào các hành vi quấy rối (bao gồm cả thao túng nội dung) gây ảnh hưởng đến cộng đồng Talknest.</p>
+  </section>
+
+  <section id="quytac3" class="rule">
+    <h2>Quy tắc 3</h2>
+    <p>Tôn trọng quyền riêng tư của người khác. Không được phép kích động quấy rối, chẳng hạn như qua việc tiết lộ thông tin cá nhân hoặc thông tin bí mật của người khác. Tuyệt đối không đăng hoặc đe dọa đăng nội dung thân mật hoặc có yếu tố tình dục của người khác khi chưa có sự đồng ý của họ.</p>
+  </section>
+
+  <section id="quytac4" class="rule">
+    <h2>Quy tắc 4</h2>
+    <p>Không chia sẻ hoặc khuyến khích chia sẻ nội dung tình dục, lạm dụng hoặc khêu gợi liên quan đến trẻ vị thành niên. Mọi hành vi săn đón hoặc không phù hợp liên quan đến trẻ vị thành niên cũng đều bị nghiêm cấm.</p>
+  </section>
+
+  <section id="quytac5" class="rule">
+    <h2>Quy tắc 5</h2>
+    <p>Hãy đúng mực. Bạn không cần phải sử dụng tên thật của mình, nhưng không được cố ý lừa người khác hay mạo danh một cá nhân hoặc đơn vị nhằm mục đích lừa đảo.</p>
+  </section>
+
+  <section id="quytac6" class="rule">
+    <h2>Quy tắc 6</h2>
+    <p>Đảm bảo mọi người đều có thể dự đoán được trải nghiệm của mình trên Talknest bằng cách dán nhãn phù hợp cho nội dung và cộng đồng, đặc biệt là nội dung có yếu tố phản cảm, khiêu dâm hoặc gây khó chịu.</p>
+  </section>
+
+  <section id="quytac7" class="rule">
+    <h2>Quy tắc 7</h2>
+    <p>Tuân thủ luật pháp. Không đăng nội dung bất hợp pháp và không kêu gọi hay tạo điều kiện cho các giao dịch bất hợp pháp hoặc bị cấm.</p>
+  </section>
+
+  <section id="quytac8" class="rule">
+    <h2>Quy tắc 8</h2>
+    <p>Không phá hoại trang web hoặc làm bất cứ hành động nào ảnh hưởng đến việc sử dụng Talknest theo cách bình thường.</p>
+  </section>
+
+  <!-- Thực Thi Section -->
+  <section id="thucthi" class="rule">
+    <h1>Thực thi</h1>
+    <p>Chúng tôi có nhiều cách khác nhau để thực thi các quy tắc của mình, bao gồm nhưng không giới hạn ở:</p>
+    <ul>
+      <li>Lịch sự yêu cầu bạn dừng hành vi</li>
+      <li>Đưa ra yêu cầu cứng rắn hơn</li>
+      <li>Đình chỉ tài khoản tạm thời hoặc vĩnh viễn</li>
+      <li>Loại bỏ đặc quyền của tài khoản hoặc áp dụng các hạn chế cho tài khoản</li>
+      <li>Áp dụng hạn chế đối với các cộng đồng trên Talknest, chẳng hạn như thêm thẻ 18+ hoặc cách ly</li>
+      <li>Loại bỏ nội dung</li>
+      <li>Cấm các cộng đồng trên Talknest</li>
+    </ul>
+  </section>
+</article>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,261 @@
+/* ================================
+   TAB MENU
+================================ */
+.search-tabs {
+    display: flex;
+    gap: 25px;
+    margin: 10px 0 20px 0;
+}
+
+.search-tabs .tab {
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: #f4f6f8;
+    color: #444;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.search-tabs .tab:hover {
+    background: #e8edf2;
+}
+
+.search-tabs .tab.active {
+    background: #d8e5f3;
+    color: #000;
+    font-weight: 600;
+}
+
+
+/* ================================
+   BÀI ĐĂNG
+================================ */
+.post-item {
+    padding: 18px 0;
+    border-radius: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.post-top {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.post-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.post-content {
+    color: #444;
+    line-height: 1.45;
+    font-size: 15px;
+}
+
+
+/* ================================
+   TOPIC (đổi từ community)
+================================ */
+.topic-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.topic-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.topic-item h3 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+}
+
+
+/* ================================
+   USER
+================================ */
+.user-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.user-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-item h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+
+/* ================================
+   MEDIA GRID (3 CỘT)
+================================ */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.media-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #eee;
+    transition: box-shadow 0.2s;
+}
+
+.media-card:hover {
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.media-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.media-info {
+    padding: 10px;
+}
+
+.media-title {
+    margin-top: 4px;
+    font-size: 15px;
+    color: #333;
+}
+
+
+/* ================================
+   BÌNH LUẬN
+================================ */
+.comment-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.comment-post-header {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.comment-post-title {
+    font-size: 19px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.comment-box {
+    background: #f5f9fc;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.comment-user {
+    font-weight: 600;
+}
+
+.comment-age {
+    color: #777;
+    font-size: 14px;
+}
+
+.comment-content {
+    margin-top: 8px;
+    color: #444;
+line-height: 1.4;
+    font-size: 15px;
+}
+
+
+.clickable {
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.clickable:hover {
+    background: #f5f7f8;
+}
+/* =========================================
+   CẬP NHẬT: Định dạng kết quả Tìm kiếm Chủ đề
+   File: search.css
+========================================= */
+
+.community-item {
+    /* Thiết lập Flexbox để căn chỉnh logo và nội dung */
+    display: flex;
+    align-items: center;
+
+    /* ⭐ Tăng Padding để khối dày và rõ ràng hơn ⭐ */
+    padding: 15px 20px;
+
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    background-color: white;
+    transition: background-color 0.2s;
+
+    border-radius: 8px; /* Bo góc */
+    margin-bottom: 8px; /* Khoảng cách giữa các mục */
+}
+
+.community-item:hover {
+    background-color: #f0f0f0;
+}
+
+.community-logo {
+    /* ⭐ Phóng to kích thước cố định cho logo ⭐ */
+    width: 50px;
+    height: 50px;
+
+    object-fit: cover;
+    border-radius: 50%; /* Bo tròn logo */
+
+    /* Tăng khoảng cách so với chữ */
+    margin-right: 20px;
+    flex-shrink: 0; /* Ngăn logo bị co lại */
+}
+
+.community-item > div {
+    /* Khối chứa tên, mô tả và thống kê */
+    flex-grow: 1;
+}
+
+.community-item h3 {
+    /* ⭐ Tăng kích thước tên chủ đề ⭐ */
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #0079D3; /* Màu xanh nổi bật */
+}
+
+.community-item p {
+    /* ⭐ Tăng kích thước mô tả ⭐ */
+    font-size: 14px;
+    color: #444;
+    margin: 0;
+}
+
+.community-stats {
+    /* Kích thước chữ cho thống kê thành viên */
+    font-size: 13px;
+    color: #888;
+    margin-top: 5px;
+}}

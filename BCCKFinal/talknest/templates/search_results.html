@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'search.css' %}">
+
+<div class="search-results-container">
+
+    <div class="search-tabs">
+        <a href="?q={{ query }}&type=posts" class="tab {% if active_tab == 'posts' %}active{% endif %}">Bài đăng</a>
+        <a href="?q={{ query }}&type=topics" class="tab {% if active_tab == 'topics' %}active{% endif %}">Chủ đề</a>
+        <a href="?q={{ query }}&type=comments" class="tab {% if active_tab == 'comments' %}active{% endif %}">Bình luận</a>
+        <a href="?q={{ query }}&type=media" class="tab {% if active_tab == 'media' %}active{% endif %}">Phương tiện</a>
+        <a href="?q={{ query }}&type=users" class="tab {% if active_tab == 'users' %}active{% endif %}">Người dùng</a>
+    </div>
+
+    <form method="get" class="sort-bar">
+        <input type="hidden" name="q" value="{{ query }}">
+        <input type="hidden" name="type" value="{{ active_tab }}">
+        <select name="sort" class="form-select" style="width:200px; margin-bottom:20px;">
+            <option value="">Sắp xếp theo...</option>
+            <option value="newest"  {% if sort == "newest" %}selected{% endif %}>Mới nhất</option>
+            <option value="oldest"  {% if sort == "oldest" %}selected{% endif %}>Cũ nhất</option>
+            <option value="popular" {% if sort == "popular" %}selected{% endif %}>Phổ biến nhất</option>
+        </select>
+        <button class="btn-search" style="padding:6px 14px; margin-left:10px;">Lọc</button>
+    </form>
+
+    {% if query %}
+        <p class="query-info">Kết quả cho: <strong>{{ query }}</strong></p>
+    {% endif %}
+
+    {% if results %}
+
+        {# ---------------- POSTS ---------------- #}
+        {% if active_tab == "posts" %}
+            {% for p in results %}
+                <div class="post-item clickable" onclick="window.location='{% url 'post_detail' p.id %}'">
+                    <div class="post-top">
+                        {% if p.topic %}{{ p.topic.name }} · {% endif %}
+                        {{ p.created_at|date:"d/m/Y" }}
+                    </div>
+                    <h3 class="post-title">{{ p.title }}</h3>
+                    <p class="post-content">{{ p.content|striptags|truncatechars:160|safe }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {# ---------------- TOPICS ---------------- #}
+        {% if active_tab == "topics" %}
+            {% for t in results %}
+                <div class="community-item clickable" onclick="window.location='{% url 'topic_detail' t.topic_id %}'">
+                    {% if t.logo %}
+                        <img src="{{ t.logo.url }}" class="community-logo">
+                    {% endif %}
+                    <div>
+                        <h3>{{ t.name }}</h3>
+                        <p>{{ t.description|truncatechars:150 }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {# ---------------- MEDIA ---------------- #}
+        {% if active_tab == "media" %}
+            <div class="media-grid">
+            {% for p in results %}
+                {% if p.media_file %}
+                    <div class="media-card clickable" onclick="window.location='{% url 'post_detail' p.id %}'">
+                        <img src="{{ p.media_file.url }}" class="media-img">
+                        <div class="media-info">
+                            {% if p.topic %}<span>{{ p.topic.name }}</span>{% endif %}
+                            <p class="media-title">{{ p.title }}</p>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+            </div>
+        {% endif %}
+
+        {# ---------------- COMMENTS ---------------- #}
+        {% if active_tab == "comments" %}
+            {% for c in results %}
+                <div class="comment-item clickable" onclick="window.location='{% url 'post_detail' c.post.id %}'">
+                    <div class="comment-post-header">
+                        {% if c.post.topic %}{{ c.post.topic.name }} · {% endif %}
+                        {{ c.created_at|date:"d/m/Y" }}
+                    </div>
+                    <h3 class="comment-post-title">{{ c.post.title }}</h3>
+                    <div class="comment-box">
+                        <span class="comment-user">{{ c.user.username }}</span> ·
+                        <span class="comment-age">{{ c.created_at|date:"d/m/Y" }}</span>
+                        <p class="comment-content">{{ c.content }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {# ---------------- USERS ---------------- #}
+        {% if active_tab == "users" %}
+            {% for u in results %}
+                <div class="user-item clickable" onclick="window.location='/profile/{{ u.id }}/'">
+                    <img src="{{ u.user_profile.avatar_url.url }}" class="user-avatar">
+                    <div><h3>{{ u.username }}</h3></div>
+                </div>
+            {% empty %}
+                <p>Không tìm thấy kết quả nào</p>
+            {% endfor %}
+        {% endif %}
+
+    {% else %}
+        <p>Không tìm thấy kết quả nào</p>
+    {% endif %}
+
+</div>
+{% endblock %}

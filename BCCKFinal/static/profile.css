@@ -1,0 +1,1749 @@
+/* ====== REDDIT-STYLE PROFILE PAGE ====== */
+
+
+/* Container tổng – luôn vừa với cột content */
+.profile-page-outer {
+ min-width: 0;
+}
+
+
+/* Hai cột: nội dung & sidebar phải */
+.profile-page {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 20px;
+ width: 100%;
+ box-sizing: border-box;
+}
+
+
+.main-layout {
+ width: 100%;
+ max-width: 100vw;
+ margin: 0;
+ box-sizing: border-box;
+ overflow-x: hidden;
+}
+
+
+/* ===== CỘT TRÁI ===== */
+.profile-main {
+ flex: 1 1 auto;
+}
+
+
+/* Cover to bên trái (hiện tại tạm chưa dùng) */
+.profile-cover {
+ display: block;
+ height: 180px;
+ border-radius: 8px;
+ background-color: #dde1e6;
+ background-size: cover;
+ background-position: center;
+}
+
+
+/* Avatar + Tên */
+.profile-container {
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ margin-top: 10px;
+}
+
+
+.avatar-wrapper {
+ position: relative;
+ width: 72px;
+ height: 72px;
+}
+
+
+.avatar-wrapper img {
+ width: 100%;
+ height: 100%;
+ border-radius: 50%;
+ border: 3px solid #ccc;
+ object-fit: cover;
+}
+
+
+.avatar-edit {
+ position: absolute;
+ right: -2px;
+ bottom: -2px;
+
+
+ width: 32px;
+ height: 32px;
+ border-radius: 50%;
+
+
+ border: 1px solid #ccc;
+ background: #ffffff;
+ color: #000;
+ cursor: pointer;
+ box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+
+
+ display: flex;
+ align-items: center;
+ justify-content: center;
+
+
+ font-size: 16px;
+ padding: 0;
+}
+
+
+.avatar-edit:hover {
+ background: #f2f4f5;
+}
+
+
+/* Tên + username */
+.username-section h2 {
+ margin: 0;
+ font-size: 18px;
+ font-weight: 700;
+}
+.username-section small {
+ color: gray;
+}
+
+
+/* Tabs */
+.reddit-tabs ul {
+ display: flex;
+ gap: 15px;
+ border-bottom: 2px solid #ddd;
+ padding: 0;
+ margin-top: 30px;
+ font-size: 14px;
+}
+
+
+/* Mỗi tab */
+.reddit-tabs li {
+ list-style: none;
+ padding: 6px 16px;
+ cursor: pointer;
+ font-weight: 600;
+ color: #1a1a1b;
+ border-radius: 999px;
+ transition: background 0.15s ease, color 0.15s ease;
+}
+
+
+/* Hover: nền xám nhạt */
+.reddit-tabs li:hover {
+ background: #f2f4f5;
+}
+
+
+/* Active: nền xám xanh */
+.reddit-tabs li.active {
+ background: #d7e0e7;
+ color: #111;
+ border-bottom: none;
+}
+
+
+/* Nội dung tab */
+.tab-content {
+ margin-top: 20px;
+}
+.tab-pane {
+ display: none;
+}
+.tab-pane.active {
+ display: block;
+}
+
+
+/* ===== CỘT PHẢI: SIDEBAR ===== */
+.profile-sidebar {
+ flex: 0 0 320px;
+ max-width: 320px;
+}
+
+
+.sidebar-card {
+ background: #fff;
+ border-radius: 12px;
+ padding: 20px;
+ box-shadow: 0 0 5px rgba(0,0,0,0.1);
+ width: 100%;
+ box-sizing: border-box;
+}
+#overview h3 {
+ font-size: 25px; /* nhỏ hơn mặc định (thường là 24px) */
+ font-weight: 700; /* đậm hơn */
+ color: #111; /* màu chữ tối, rõ nét */
+ margin-bottom: 8px;
+}
+/* Ảnh cover nhỏ trong sidebar */
+.sidebar-header {
+ position: relative;
+ height: 80px;
+ background: #dae0e6;
+ border-radius: 8px;
+ overflow: hidden;
+}
+
+
+.cover-upload {
+ position: relative;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 100%;
+ height: 100%;
+ cursor: pointer;
+ color: #555;
+ font-size: 14px;
+}
+
+
+.cover-upload img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+}
+.cover-wrapper {
+ position: relative;
+}
+
+
+/* nút Change cover */
+.cover-change-btn {
+ position: absolute;
+ right: 16px;
+ bottom: 16px;
+ padding: 6px 14px;
+ border-radius: 999px;
+ border: 1px solid #ccc;
+ background: #ffffff;
+ font-size: 13px;
+ font-weight: 600;
+ cursor: pointer;
+ box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+}
+
+
+.cover-change-btn:hover {
+ background: #f2f4f5;
+}
+.cover-placeholder {
+ opacity: 0.8;
+}
+
+
+.cover-edit-badge {
+ position: absolute;
+ right: 8px;
+ bottom: 8px;
+ background: rgba(0, 0, 0, 0.6);
+ color: #fff;
+ font-size: 11px;
+ padding: 4px 8px;
+ border-radius: 999px;
+}
+
+
+.cover-upload:hover .cover-edit-badge,
+.cover-upload:hover .cover-placeholder {
+ opacity: 1;
+}
+
+
+/* ===== SIDEBAR BODY ===== */
+.sidebar-body {
+ margin-top: 15px;
+}
+
+
+/* Hàng trên cùng */
+.sidebar-top-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 12px;
+}
+
+
+.sidebar-username {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1a1a1a;
+}
+
+
+/* Nút Share */
+.tn-share {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ border: none;
+ border-radius: 999px;
+ padding: 4px 12px;
+ background: #edeff1;
+ color: #111;
+ font-size: 13px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: background 0.2s;
+}
+.tn-share:hover {
+ background: #e2e5e9;
+}
+.share-icon {
+ font-size: 14px;
+}
+
+
+/* ===== BIO BOX ===== */
+.bio-box {
+ margin: 10px 0 18px;
+ border: 1px solid #e3e3e3;
+ border-radius: 12px;
+ background: #ffffff;
+ position: relative;
+ min-height: 80px;
+ padding: 16px 20px;
+
+
+ display: grid;
+ place-items: center;
+}
+
+
+.bio-form {
+ margin: 0;
+ display: contents;
+}
+
+
+/* VIEW MODE */
+.bio-view {
+ width: 100%;
+ text-align: center;
+}
+
+
+.bio-text,
+.bio-view {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ width: 100%;
+ text-align: center;
+ font-size: 13px;
+ font-weight: 600;
+ color: #555;
+}
+
+
+/* ICON BÚT */
+.bio-edit-btn {
+ position: absolute;
+ right: 8px;
+ top: 8px;
+ width: 24px;
+ height: 24px;
+ border-radius: 50%;
+ border: none;
+ background: #f2f4f5;
+ color: #333;
+ cursor: pointer;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 12px;
+}
+.bio-edit-btn:hover {
+ background: #e2e5e9;
+}
+
+
+/* EDIT MODE */
+.bio-edit {
+ display: none;
+ width: 100%;
+ text-align: center;
+}
+
+
+.bio-input {
+ width: 100%;
+ border: none;
+ outline: none;
+ resize: none;
+ background: transparent;
+ font-size: 13px;
+ color: #555;
+ text-align: center;
+ min-height: 48px;
+}
+
+
+.bio-input::placeholder {
+ color: #aaa;
+ font-style: italic;
+}
+
+
+/* Lưu / Hủy nhỏ ở góc phải */
+.bio-actions {
+ position: absolute;
+ top: 8px;
+ right: 8px;
+ display: none;
+ gap: 4px;
+}
+/* form chứa 2 nút up/down */
+.vote-form {
+ display: flex;
+ align-items: center;
+ gap: 8px;         /* khoảng cách giữa nút up và down */
+ margin: 0;        /* tránh margin ngầm của form */
+}
+
+
+/* đảm bảo nút không chiếm full width (tránh bị bẻ dòng) */
+.vote-form .action-btn {
+ width: auto;
+}
+.bio-save-btn,
+.bio-cancel-btn {
+ border-radius: 6px;
+ padding: 2px 6px;
+ font-size: 10px;
+ font-weight: 600;
+ cursor: pointer;
+ border: none;
+ line-height: 1.2;
+}
+
+
+.bio-save-btn {
+ background: #0079d3;
+ color: #fff;
+}
+.bio-save-btn:hover {
+ background: #005999;
+}
+
+
+.bio-cancel-btn {
+ background: #edeff1;
+ color: #333;
+}
+.bio-cancel-btn:hover {
+ background: #e2e5e9;
+}
+
+
+/* Stats grid */
+.stats-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 14px 24px;
+ text-align: center;
+}
+
+
+.stat-item {
+ display: flex;
+ flex-direction: column;
+ background: #fafafa;
+ border-radius: 10px;
+ padding: 10px 0;
+ transition: 0.2s;
+}
+.stat-item:hover {
+ background: #f2f4f5;
+}
+.stat-number {
+ font-size: 14px;
+ font-weight: 600;
+ color: #222;
+}
+.stat-label {
+ font-size: 12px;
+ color: #7c7c7c;
+}
+
+
+/* ===== NÚT HÀNH ĐỘNG CHUNG ===== */
+.share-btn,
+.view-btn,
+.update-btn {
+ background: #0079d3;
+ color: white;
+ border: none;
+ border-radius: 6px;
+ padding: 8px 12px;
+ cursor: pointer;
+ transition: 0.3s;
+}
+.share-btn:hover,
+.view-btn:hover,
+.update-btn:hover {
+ background: #005999;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+ .profile-page {
+   flex-direction: column;
+   align-items: stretch;
+ }
+
+
+ .profile-main,
+ .profile-sidebar {
+   max-width: 100%;
+   flex: 0 0 100%;
+ }
+}
+
+
+html,
+body {
+ margin: 0;
+ padding: 0;
+ width: 100%;
+ max-width: 100%;
+ overflow-x: hidden;
+ box-sizing: border-box;
+}
+
+
+*,
+*::before,
+*::after {
+ box-sizing: inherit;
+}
+
+
+/* ===== LIST ITEMS TRONG CÁC TAB (Posts, Comments, ...) ===== */
+
+
+.item {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ border: 1px solid #e5e7eb;
+ border-radius: 8px;
+ padding: 8px 12px;
+ margin-bottom: 8px;
+ background: #fff;
+}
+
+
+.item-main {
+ flex: 1 1 auto;
+}
+
+
+.item-title {
+ font-weight: 500;
+ margin-bottom: 2px;
+}
+
+
+.item-title a {
+ color: #1a1a1b;
+ text-decoration: none;
+}
+
+
+.item-title a:hover {
+ text-decoration: underline;
+}
+
+
+.item-sub {
+ font-size: 12px;
+ color: #4b5563;
+}
+
+
+.item-meta {
+ font-size: 12px;
+ color: #9ca3af;
+}
+
+
+.hidden-post {
+ text-decoration: line-through;
+ color: #9ca3af;
+}
+
+
+.item-actions {
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
+ margin-left: 12px;
+ font-size: 12px;
+}
+
+
+.item-actions a {
+ font-size: 12px;
+ text-decoration: none;
+ cursor: pointer;
+}
+
+
+.item-actions a.danger {
+ color: #b91c1c;
+}
+
+
+.item-actions a.warning {
+ color: #92400e;
+}
+
+
+.score {
+ font-size: 12px;
+ font-weight: 600;
+}
+.score.up {
+ color: #16a34a;
+}
+.score.down {
+ color: #dc2626;
+}
+/* ===== ACHIEVEMENTS & SETTINGS nhỏ gọn hơn ===== */
+
+
+/* Tiêu đề nhỏ hơn */
+.achievements h4,
+.settings h4 {
+ font-size: 15px;
+ font-weight: 700;
+ margin-bottom: 6px;
+}
+
+
+/* Nội dung achievements */
+.achievements p {
+ font-size: 13px;
+ color: #333;
+ margin-bottom: 6px;
+}
+
+
+/* Nút View All nhỏ hơn */
+.achievements .view-btn {
+ font-size: 12px;
+ padding: 5px 10px;
+ border-radius: 6px;
+}
+
+
+/* Settings */
+.settings .setting-item {
+ margin-bottom: 8px;
+}
+
+
+.settings p {
+ font-size: 13px;
+ margin: 2px 0;
+ color: #222;
+}
+
+
+/* Nút Update nhỏ hơn */
+.settings .update-btn {
+ font-size: 12px;
+ padding: 4px 10px;
+ border-radius: 6px;
+ margin-top: 4px;
+}
+.profile-post {
+   background: white;
+   border: 1px solid #e5e5e5;
+   border-radius: 10px;
+   padding: 20px;
+   margin-bottom: 25px;
+   max-width: 700px;
+}
+
+
+.post-header {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   font-size: 14px;
+   color: #777;
+}
+
+
+.post-header img {
+   width: 28px;
+   height: 28px;
+   border-radius: 50%;
+}
+
+
+.post-title {
+   font-size: 20px;
+   font-weight: 600;
+   margin: 12px 0;
+   color: #1a1a1b;
+}
+
+
+.post-title:hover {
+   text-decoration: underline;
+}
+
+
+.post-content {
+   margin-bottom: 12px;
+   font-size: 15px;
+}
+
+
+.post-image img {
+   width: 100%;
+   border-radius: 10px;
+   margin: 10px 0;
+}
+
+
+.actions-rounded {
+   display: flex;
+   gap: 12px;
+   margin-top: 10px;
+}
+
+
+.action-btn {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   background: #eef1f4;
+   padding: 8px 14px;
+   border-radius: 20px;
+   font-size: 14px;
+   cursor: pointer;
+   transition: 0.15s;
+   color: #333;
+}
+
+
+.action-btn i {
+   font-size: 15px;
+}
+
+
+.action-btn:hover {
+   background: #dfe3e6;
+}
+
+
+.post-card {
+   background: #fff;
+   padding: 15px;
+   border-radius: 8px;
+   border: 1px solid #ddd;
+   margin-bottom: 20px;
+   width: 600px;
+}
+
+
+.post-header {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 8px;
+}
+
+
+.post-avatar {
+   width: 38px;
+   height: 38px;
+   border-radius: 50%;
+}
+
+
+.post-title {
+   font-size: 20px;
+   font-weight: bold;
+   color: #222;
+   margin-bottom: 10px;
+   display: block;
+}
+
+
+.post-content {
+   margin-bottom: 10px;
+}
+
+
+.post-media {
+   max-width: 100%;
+   border-radius: 10px;
+   margin-bottom: 10px;
+}
+
+
+.post-actions {
+   display: flex;
+   gap: 20px;
+   font-size: 14px;
+   color: #666;
+}
+/* ====== HÀNG NÚT ACTION DƯỚI POST (PROFILE) ====== */
+.post-actions.actions-rounded {
+ display: flex;
+ align-items: center;
+ gap: 8px;               /* khoảng cách giữa các pill */
+ margin-top: 10px;
+}
+
+
+/* form chứa 2 nút up/down cũng flex ngang */
+.post-actions .post-vote-form {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin: 0;
+}
+
+
+/* reset form mặc định */
+.post-actions form {
+ margin: 0;
+}
+
+
+/* ====== PILL NÚT CAM (GIỐNG ẢNH MẪU) ====== */
+.btn-vote {
+ border: none;
+ outline: none;
+ background: #ff6b1a;            /* màu cam brand */
+ color: #fff;
+ border-radius: 999px;
+ padding: 6px 14px;
+ font-size: 0.85rem;
+ line-height: 1;
+ cursor: pointer;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+ transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+ text-decoration: none;
+ white-space: nowrap;
+}
+
+
+.btn-vote i {
+ font-size: 0.9rem;
+}
+
+
+/* nếu muốn chỉnh từng loại sau này thì dùng mấy class dưới */
+.btn-like { }
+.btn-dislike { }
+.btn-comment { }
+.btn-bookmark { }
+
+
+.btn-vote:hover {
+ background: #ff7f33;
+ box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+ transform: translateY(-1px);
+}
+
+
+.btn-vote:active {
+ transform: translateY(0);
+ box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Fix underline title */
+.post-title {
+   text-decoration: none !important;
+   color: #1a1a1b !important;
+}
+
+
+.post-title:hover {
+   text-decoration: underline !important;
+}
+/* ===== CARD BOOKMARKED ===== */
+.saved-card {
+   border: 1px solid #e8e8e8;
+   border-radius: 12px;
+   padding: 18px 20px;
+   margin-bottom: 18px;
+   background: white;
+   transition: box-shadow 0.2s ease, transform 0.15s ease;
+   position: relative;
+}
+
+
+/* Hover giống comment */
+#saved .saved-card:hover {
+ box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+ transform: translateY(-2px);
+ border-color: #ffd3b3;
+ cursor: pointer;
+}
+
+
+/* Title */
+.saved-card .post-title {
+   font-size: 20px;
+   font-weight: 600;
+   color: #222;
+   margin-bottom: 6px;
+}
+
+
+/* Time */
+.saved-card .post-time {
+   font-size: 13px;
+   color: gray;
+   margin-bottom: 10px;
+}
+
+
+/* Content preview */
+.saved-card .post-content {
+   color: #444;
+   margin-bottom: 10px;
+}
+
+
+/* Community */
+.saved-card .topic. {
+   font-size: 5px;
+   color: #888;
+}
+.topic.{
+   font-size: 5px;
+   color: #888;
+}
+
+/* Bookmark button */
+.saved-card .btn-bookmark {
+   position: absolute;
+   bottom: 15px;
+   right: 20px;
+   background: transparent;
+   border: none;
+   font-size: 22px;
+   color: #ff6d3a;   /* màu cam chủ đạo */
+   cursor: pointer;
+}
+
+
+.saved-card .btn-bookmark:hover {
+   transform: scale(1.1);
+}
+
+
+/* Stop redirect links */
+.saved-card a.stop-redirect {
+   color: #0079d3;
+   text-decoration: none;
+}
+
+
+.saved-card a.stop-redirect:hover {
+   text-decoration: underline;
+}
+/* ===== COMMENTS TAB – CARD STYLE ===== */
+
+
+/* Card comment */
+#comments .item {
+ background: #ffffff;
+ border: 1px solid #e8e8e8;
+ border-radius: 12px;
+ padding: 14px 18px;
+ margin-bottom: 12px;
+
+
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 12px;
+
+
+ transition: box-shadow 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+
+/* Hover: nổi khối + nhẹ nhàng */
+#comments .item:hover {
+ box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+ transform: translateY(-2px);
+ border-color: #ffd3b3;
+ cursor: pointer;
+}
+
+
+/* Cột bên trái (nội dung) */
+#comments .item-main {
+ flex: 1 1 auto;
+}
+
+
+/* Dòng "Trong bài: ..." */
+#comments .item-title {
+ font-size: 14px;
+ color: #555;
+ margin-bottom: 4px;
+}
+
+
+/* Link tới bài gốc */
+#comments .item-title a {
+ font-weight: 600;
+ color: #222;
+ text-decoration: none;
+}
+
+
+#comments .item-title a:hover {
+ text-decoration: underline;
+}
+
+
+/* Nội dung comment */
+#comments .comment-text {
+ font-size: 15px;
+ color: #222;
+ margin-bottom: 4px;
+}
+
+
+/* Thời gian */
+#comments .item-meta {
+ font-size: 12px;
+ color: #999;
+}
+
+
+/* Cột bên phải (3 chấm) */
+#comments .item-actions {
+ display: flex;
+ align-items: flex-start;
+}
+
+
+/* Nút 3 chấm */
+#comments .item-actions .btn {
+ border-radius: 999px;
+ border: 1px solid #e5e7eb;
+ padding: 4px 8px;
+}
+
+
+#comments .item-actions .btn:hover {
+ background: #f3f4f6;
+}
+
+
+/* Khung edit khi bấm 'Chỉnh sửa' */
+#comments .comment-edit-box {
+ border-radius: 8px;
+ border: 1px solid #e5e7eb;
+ padding: 8px 10px;
+ background: #fafafa;
+}
+
+
+#comments .comment-edit-textarea {
+ width: 100%;
+ resize: vertical;
+ border-radius: 6px;
+ border: 1px solid #d1d5db;
+ padding: 6px 8px;
+ font-size: 14px;
+}
+
+
+#comments .comment-edit-textarea:focus {
+ outline: none;
+ border-color: #ff6d3a;
+ box-shadow: 0 0 0 1px rgba(255,109,58,0.25);
+}
+
+
+/* Nút Lưu / Hủy trong edit */
+#comments .comment-edit-actions .btn {
+ font-size: 12px;
+ padding: 3px 10px;
+ border-radius: 999px;
+}
+/* ===== UPVOTED / DOWNVOTED LIST ===== */
+
+
+.voted-item {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+
+
+ background: #ffffff;
+ border: 1px solid #e8e8e8;
+ border-radius: 12px;
+ padding: 12px 16px;
+ margin-bottom: 10px;
+
+
+ transition: box-shadow 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+
+.voted-item:hover {
+ box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+ transform: translateY(-2px);
+ border-color: #ffd3b3;
+ cursor: pointer;
+}
+
+
+.voted-main {
+ flex: 1 1 auto;
+ min-width: 0;
+}
+
+
+.voted-title {
+ font-size: 15px;
+ font-weight: 500;
+ color: #222;
+ margin-bottom: 4px;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+
+
+.voted-meta {
+ font-size: 12px;
+ color: #888;
+}
+
+
+.voted-meta a {
+ color: #555;
+ text-decoration: none;
+}
+
+
+.voted-meta a:hover {
+ text-decoration: underline;
+}
+
+
+/* Khu vực nút vote bên phải */
+.voted-actions {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+}
+
+
+/* Nút vote dạng compact hơn một chút */
+.btn-vote-compact {
+ padding: 4px 10px;
+ font-size: 12px;
+}
+/* ===== OVERVIEW TAB ===== */
+
+
+.overview-stat-row {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ gap: 12px;
+ margin-bottom: 24px;
+}
+
+
+.overview-stat-card {
+ background: #ffffff;
+ border-radius: 14px;
+ padding: 14px 16px;
+ box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+ border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+
+.overview-stat-card .stat-label {
+ font-size: 12px;
+ font-weight: 500;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ margin-bottom: 6px;
+}
+
+
+.overview-stat-card .stat-value {
+ font-size: 20px;
+ font-weight: 700;
+ color: #111827;
+}
+
+
+/* Panels: Top posts / Recent comments */
+
+
+.overview-panels {
+ display: grid;
+ grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+ gap: 16px;
+}
+
+
+.overview-panel {
+ background: #ffffff;
+ border-radius: 16px;
+ padding: 16px 18px;
+ box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+ border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+
+.panel-header {
+ font-weight: 600;
+ font-size: 15px;
+ margin-bottom: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+}
+
+
+.panel-list {
+ list-style: none;
+ margin: 0;
+ padding: 0;
+}
+
+
+.panel-list-item {
+ padding: 10px 0;
+ border-top: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+
+.panel-list-item:first-child {
+ border-top: none;
+}
+
+
+.panel-link {
+ font-weight: 500;
+ color: #111827;
+ text-decoration: none;
+}
+
+
+.panel-link:hover {
+ color: #2563eb;
+ text-decoration: underline;
+}
+
+
+.panel-meta {
+ display: inline-block;
+ margin-top: 2px;
+ font-size: 12px;
+ color: #6b7280;
+}
+
+
+.panel-comment-title {
+ font-size: 13px;
+ color: #4b5563;
+}
+
+
+.panel-comment-content {
+ font-size: 14px;
+ color: #111827;
+ margin-top: 2px;
+}
+
+
+.panel-empty {
+ font-size: 14px;
+ color: #6b7280;
+}
+
+
+/* Responsive một chút cho màn nhỏ */
+@media (max-width: 992px) {
+ .overview-stat-row {
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+
+
+ .overview-panels {
+   grid-template-columns: 1fr;
+ }
+}
+.history-filter-form {
+ margin-bottom: 16px;
+}
+
+
+.filter-row {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-top: 4px;
+}
+
+
+.filter-label {
+ font-weight: 500;
+ font-size: 14px;
+}
+
+
+/* input ngày nhỏ hơn, nhẹ hơn */
+.filter-date {
+ padding: 6px 10px;
+ border: 1px solid #ddd;
+ border-radius: 6px;
+ font-size: 13px;
+ cursor: pointer;
+ transition: 0.15s;
+}
+
+
+.filter-date:hover {
+ border-color: #bbb;
+}
+
+
+/* Nút lọc: nhỏ + màu cam thương hiệu */
+.filter-btn {
+ background: #ff4500;           /* màu cam brand */
+ color: #fff;
+ border: none;
+ padding: 6px 12px;             /* nhỏ lại */
+ border-radius: 999px;          /* pill button */
+ font-size: 13px;
+ cursor: pointer;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ line-height: 1;
+ box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+ transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+
+.filter-btn i {
+ font-size: 12px;
+}
+
+
+.filter-btn:hover {
+ background: #e03d00;
+ box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+}
+
+
+.filter-btn:active {
+ transform: translateY(1px);
+ box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+.history-item {
+ background: #fff;
+ border: 1px solid #f0f0f0;
+ border-radius: 12px;
+ padding: 10px 14px;
+ margin-bottom: 8px;
+ cursor: pointer;
+ transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+
+.history-item:hover {
+box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+ transform: translateY(-2px);
+ border-color: #ffd3b3;
+ cursor: pointer;
+ }
+
+
+.history-title {
+ font-weight: 500;
+ margin-bottom: 4px;
+}
+
+
+.history-meta {
+ font-size: 12px;
+ color: #777;
+}
+/* ===== COLLAPSIBLE FILTER PANEL ===== */
+
+
+.filter-panel {
+ margin-bottom: 16px;
+ border-radius: 12px;
+ background: #ffffff;
+ border: 1px solid #e5e7eb;
+ overflow: hidden;
+}
+
+
+/* Header clickable */
+.filter-header {
+ width: 100%;
+ border: none;
+ background: #f9fafb;
+ padding: 8px 14px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ cursor: pointer;
+ font-size: 14px;
+ font-weight: 600;
+ color: #111827;
+}
+
+
+.filter-header-title i {
+ margin-right: 6px;
+ color: #ff6b1a;
+}
+
+
+.filter-header-arrow i {
+ font-size: 12px;
+ transition: transform 0.15s ease;
+}
+
+
+/* Body chứa các filter-row */
+.filter-body {
+ padding: 10px 14px 12px;
+ border-top: 1px solid #e5e7eb;
+}
+
+
+/* Mặc định COLLAPSED */
+.filter-panel.collapsed .filter-body {
+ display: none;
+}
+
+
+/* Khi open → quay mũi tên lên trên */
+.filter-panel.open .filter-header-arrow i {
+ transform: rotate(180deg);
+}
+
+
+/* Input text filter */
+.filter-text {
+ flex: 1;
+ padding: 8px 12px;
+ border: 1px solid #ddd;
+ border-radius: 999px;
+ font-size: 14px;
+ outline: none;
+}
+
+
+.filter-text:focus {
+ border-color: #ff6b1a;
+ box-shadow: 0 0 0 1px rgba(255,107,26,0.2);
+}
+.trending-box { display: none !important; }
+/* ===== HIGHLIGHT KHI SEARCH HISTORY ===== */
+.posts-highlight,
+.history-highlight {
+ color: #ff6b1a;      /* màu cam nổi bật */
+ font-weight: 700;    /* đậm hoàn toàn */
+ text-decoration: none; /* đảm bảo không gạch chân */
+ transition: color 0.2s ease;
+}
+
+
+.posts-highlight:hover,
+.history-highlight:hover {
+ color: #ff7f33;      /* khi hover chữ sáng hơn */
+}
+
+
+/*vi*/
+/* Trong profile.css */
+
+/* TRONG profile.css (Thêm vào cuối hoặc thay thế các quy tắc cũ) */
+
+.media-gallery-grid {
+    display: grid;
+    /* Chia thành 4 cột trên desktop, các cột đều nhau */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px; /* Khoảng cách giữa các ảnh nhỏ hơn */
+    margin-top: 20px !important;
+}
+
+.media-gallery-figure {
+    position: relative;
+    width: 100%;
+    /* Tỷ lệ 1:1 hoặc gần 1:1 cho thumbnail, giúp lưới trông đồng đều */
+    padding-bottom: 100%;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px; /* Góc bo tròn đẹp hơn */
+    transition: box-shadow 0.2s;
+}
+
+.media-gallery-figure:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.media-preview-link {
+    position: absolute; /* Quan trọng: Chiếm hết figure mẹ */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #e0e0e0;
+}
+
+.media-preview-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 💥 QUAN TRỌNG: Ảnh cover toàn bộ figure */
+    transition: transform 0.3s ease;
+}
+
+.media-gallery-figure:hover img {
+    transform: scale(1.05); /* Hiệu ứng zoom nhẹ */
+}
+
+/* NÚT XOÁ VÀ NÚT SỬA (Lớp phủ trên ảnh) */
+.btn-delete-media,
+.btn-edit-media {
+    position: absolute;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    top: 8px;
+    font-size: 14px;
+}
+
+.btn-delete-media {
+    right: 8px; /* Nút xóa nằm bên phải */
+    background: rgba(220, 53, 69, 0.7); /* Màu đỏ mờ */
+}
+
+.btn-edit-media {
+    right: 48px; /* Nút sửa nằm bên cạnh */
+    background: rgba(255, 193, 7, 0.7); /* Màu vàng mờ */
+    color: #333;
+}
+
+.btn-delete-media:hover,
+.btn-edit-media:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Video Overlay */
+.video-preview-overlay {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4); /* Nền mờ hơn */
+    color: white;
+    font-size: 0.9rem;
+
+}
+
+/* ===== TOPICS ĐÃ THAM GIA (CUSTOM LIST) ===== */
+
+/* [ADJUST] Container cho mỗi mục list */
+.topic-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.topic-list-item:first-child {
+    border-top: none;
+}
+
+.topic-list-item:hover {
+    background-color: #fff8f5; /* Nền cam nhạt khi hover */
+    border-radius: 4px;
+}
+
+/* [NEW] AVATAR TOPIC WRAPPER (GIỚI HẠN KÍCH THƯỚC) */
+.topic-avatar-wrapper {
+    /* 💥 QUAN TRỌNG: Đặt kích thước cố định */
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0; /* Ngăn co lại */
+    overflow: hidden; /* Cắt bất kỳ phần nào thừa ra */
+    border-radius: 50%; /* Làm cho khối chứa hình tròn */
+}
+
+/* [ADJUST] Đảm bảo ảnh lấp đầy khối chứa và được bo tròn */
+.topic-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 💥 QUAN TRỌNG: Lấp đầy và không bị méo/tràn */
+}
+
+/* [NEW] ICON MẶC ĐỊNH (Nếu không có logo) */
+.topic-default-icon {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #ff4c00;
+    color: white;
+}
+/* ===== TOPICS ĐÃ THAM GIA (CUSTOM LIST) ===== */
+
+/* [NEW] Bố cục List và Items */
+.topic-list-with-avatar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.topic-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.topic-list-item:first-child {
+    border-top: none;
+}
+
+.topic-list-item:hover {
+    background-color: #fff8f5; /* Nền cam nhạt khi hover */
+    border-radius: 4px;
+}
+
+/* [FIXED AVATAR] Khối chứa Avatar (32x32px Gọn) */
+.topic-avatar-wrapper {
+    /* Kích thước cố định (Gọn gàng hơn) */
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+/* [FIXED AVATAR] Ảnh/Logo bên trong */
+.topic-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* QUAN TRỌNG: Lấp đầy và không bị méo */
+}
+
+/* [FIXED ICON] Icon mặc định */
+.topic-default-icon {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #ff4c00; /* Màu cam */
+    color: white;
+}
+
+/* [THÔNG TIN] Tên và Số lượng Thành viên */
+.topic-info-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topic-name-link {
+    font-weight: 600;
+    color: #1a1a1b;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.topic-name-link:hover {
+    color: #ff4c00; /* Link hover màu cam */
+    text-decoration: underline;
+}
+
+.topic-member-count {
+    font-size: 12px;
+    color: #888;
+}
+
+/* [NÚT] Nút Xem Thêm (Đồng bộ màu cam) */
+.btn-cam-custom {
+    background: #ff4c00;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-cam-custom {
+    background: #ff4c00; /* 💥 Màu cam chính (Đã học từ CSS của bạn) */
+    color: white;
+    border: none;
+    /* ... (giữ các padding, radius, v.v.) ... */
+}
+
+.btn-cam-custom:hover {
+    background: #e03f00; /* Cam tối hơn khi hover */
+}

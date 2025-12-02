@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Thông báo{% endblock %}
+{% block content %}
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Thông báo</h3>
+
+    <div class="d-flex gap-2">
+      <!-- NÚT MỞ POPUP BỘ LỌC -->
+        <div class="position-relative">
+      <button id="open-filter" class="btn primary btn-filter">
+        <span class="material-icons me-1">filter_list</span>
+        Thêm bộ lọc
+      </button>
+
+      {% if page_obj.paginator.count %}
+      <button id="mark-all" class="btn btn-sm btn-outline-secondary">
+        Đánh dấu đã đọc tất cả
+      </button>
+      {% endif %}
+        </div>
+    </div>
+ </div>
+  <!-- POPUP BỘ LỌC (overlay toàn màn hình) -->
+  <div id="filter-popup" class="filter-popup d-none">
+    <div class="filter-box">
+      <h5 class="mb-3 fw-semibold">Lọc thông báo theo loại:</h5>
+
+      <label class="form-label mb-1">Loại thông báo</label>
+      <select id="filter-type" class="form-select mb-3">
+        <option value="">Tất cả</option>
+        <option value="upvoted">Upvote</option>
+        <option value="downvoted">Downvote</option>
+        <option value="commented">Bình luận</option>
+        <option value="saved">Lưu bài viết</option>
+      </select>
+
+      <div class="d-flex justify-content-end gap-2 mt-2">
+        <button id="filter-cancel" class="btn btn-light">Hủy</button>
+        <button id="filter-apply" class="btn primary">Áp dụng</button>
+      </div>
+    </div>
+  </div>
+
+  {% if not page_obj.paginator.count %}
+    <div class="text-center p-5 bg-light rounded">
+      <img src="{% static 'talknest/images/logo.png' %}" style="height:80px;opacity:.5">
+      <h5 class="mt-3">Chưa có thông báo</h5>
+    </div>
+  {% else %}
+    <ul class="list-group">
+      {% for n in page_obj.object_list %}
+      <li class="list-group-item
+          {% if not n.is_read %}notif-unread{% else %}notif-read{% endif %}
+          d-flex justify-content-between align-items-start">
+
+        <div class="ms-2 me-auto">
+          <div class="fw-semibold">
+            {% if n.actor %}
+              <a href="#">{{ n.actor.username }}</a>
+            {% else %}
+              Hệ thống
+            {% endif %}
+            {{ n.get_verb_display }}
+          </div>
+
+          <small class="text-muted">
+            {% if n.data.post_title %}
+              {{ n.data.post_title }} •
+            {% endif %}
+            {{ n.created_at|timesince }} trước
+          </small>
+        </div>
+
+        <div class="d-flex gap-2">
+          <!-- NÚT XEM -->
+          {% if n.target %}
+            <a class="btn btn-primary btn-sm"
+               href="{% url 'notification_read' n.pk %}?next={% url 'post_detail' n.target.id %}">
+               Xem
+            </a>
+            {% else %}
+            <a class="btn btn-primary btn-sm" href="/notifications/">
+                Xem
+            </a>
+            {% endif %}
+
+          {% if not n.is_read %}
+          <!-- Nút Đánh dấu đã đọc -->
+          <a class="btn btn-sm btn-outline-secondary"
+             href="{% url 'notification_read' n.pk %}?next=/notifications/">
+            Đánh dấu đã đọc
+          </a>
+          {% endif %}
+
+          <!-- NÚT XOÁ -->
+          <form action="{% url 'notification_delete' n.pk %}"
+                method="post" class="m-0">
+            {% csrf_token %}
+            <button type="submit"
+                    class="btn btn-sm btn-outline-secondary d-flex align-items-center"
+                    title="Xóa thông báo">
+              <span class="material-icons" style="font-size:18px;">delete</span>
+            </button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <nav class="mt-3">
+      <ul class="pagination">
+        {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.type %}&type={{ request.GET.type }}{% endif %}">
+              Trước
+            </a>
+          </li>
+        {% endif %}
+
+        <li class="page-item disabled">
+          <span class="page-link">
+            Trang {{ page_obj.number }}/{{ page_obj.paginator.num_pages }}
+          </span>
+        </li>
+
+        {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.type %}&type={{ request.GET.type }}{% endif %}">
+              Sau
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+
+<!--Chức năng Đánh dấu đã đọc tất cả-->
+<script>
+document.getElementById("mark-all")?.addEventListener("click", async () => {
+  await fetch("{% url 'api_notifications_mark_all' %}", {method:"POST", headers:{"X-CSRFToken": "{{ csrf_token }}" }});
+  location.reload();
+});
+</script>
+
+<!--cập nhật số lượng thông báo trên icon chuông-->
+<script>
+async function refreshNotifCount(){
+  try{
+    const r = await fetch("{% url 'api_notifications_unread_count' %}", {credentials:"same-origin"});
+    if(!r.ok) return;
+    const {count=0} = await r.json();
+
+    const link = document.querySelector('.notif-link');
+    let badge = document.getElementById('notif-badge');
+    const bell  = document.getElementById('bell-icon');
+
+    if(count > 0){
+      if(!badge){
+        badge = document.createElement('span');
+        badge.id = 'notif-badge';
+        badge.className = 'notif-badge';
+        link.appendChild(badge);
+      }
+      badge.textContent = count > 99 ? '99+' : String(count);
+      bell.textContent = 'notifications';
+    }else{
+      // không hiện gì khi = 0
+      if(badge){ badge.remove(); }
+      bell.textContent = 'notifications_none';
+    }
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', () => {
+  refreshNotifCount();
+  setInterval(refreshNotifCount, 30000);
+});
+</script>
+<script>
+const popup     = document.getElementById("filter-popup");
+const openBtn   = document.getElementById("open-filter");
+const cancelBtn = document.getElementById("filter-cancel");
+const applyBtn  = document.getElementById("filter-apply");
+
+// Mở popup
+openBtn?.addEventListener("click", () => {
+  popup.classList.remove("d-none");
+});
+
+// Đóng popup
+cancelBtn?.addEventListener("click", () => {
+  popup.classList.add("d-none");
+});
+
+// Click ra ngoài box cũng đóng
+popup?.addEventListener("click", (e) => {
+  if (e.target === popup) popup.classList.add("d-none");
+});
+
+// Áp dụng lọc
+applyBtn?.addEventListener("click", () => {
+  const type = document.getElementById("filter-type").value;
+  let url = "/notifications/";
+  if (type) url += "?type=" + encodeURIComponent(type);
+  window.location.href = url;
+});
+</script>
+{% endblock %}

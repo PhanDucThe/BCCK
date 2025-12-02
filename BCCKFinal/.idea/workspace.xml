@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="bb256213-6d30-4f92-a8c8-24c608f56142" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/BCCK1.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notifications/signals.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/about.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/default-avatar.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/post.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/profile.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/profile_menu.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/profile_menu.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/search.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/share.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/context_processors.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/static/talknest/images/logoooo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/static/talknest/images/zalo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/static/talknest/save.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/about.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/components/post_card.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/components/post_card_home.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/components/post_list.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/create_topic.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/drafts.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/edit_topic.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/partials/trending_partial.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/post_detail.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/topic_detail.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/topic_list.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/talknest/templates/trending_posts.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/change_list.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/profile_menu.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/registration/logged_out.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/registration/login.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/registration/password_reset_form.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/BCCK.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/BCCK/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/BCCK/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BCCK/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/BCCK/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/avatars/1759164373726frame.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/avatars/1759164373726frame_wfqQqcv.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/avatars/543282244_1365797271560493_5325016890741955651_n.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/avatars/552846825_833245245708257_1658718265211548416_n.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/avatars/552846825_833245245708257_1658718265211548416_n_ADzLTUZ.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/avatars/552846825_833245245708257_1658718265211548416_n_tdbZSZ1.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/2c4bb8ad8b3e88b351443d8a23f198bb.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/5e96b64a760f152320eb383d1da56747.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/5e96b64a760f152320eb383d1da56747_hSuwT0t.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/b2bbe5e885f224a30eb333e7724f1440.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/z4817177948522_a5889ad0edfed0a6cde0836c459a8d0e.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/z4817177948522_a5889ad0edfed0a6cde0836c459a8d0e_gAmd5bt.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/z4817177955917_82e07ca8f07c7f49dd7cd21203db008a.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/z5233714259847_b78c0add5765b054fe772fa58e6f8563.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/posts_media/z5233714259847_b78c0add5765b054fe772fa58e6f8563_AN3uh4U.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/profile.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/profile.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/staticfiles/admin/css/base.css" beforeDir="false" afterPath="$PROJECT_DIR$/staticfiles/admin/css/base.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/staticfiles/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/staticfiles/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/apps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/migrations/0001_initial.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0002_post.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0003_remove_post_topic_community_post_community_and_more.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0003_userprofile.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0004_community_banner_community_logo.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0005_merge_20251029_2027.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0006_remove_post_user_alter_post_community_and_more.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0007_post_link_post_media_file.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/migrations/0008_post_user.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/static/talknest/images/avatar.png" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/static/talknest/images/avatar.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/static/talknest/images/fb.png" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/static/talknest/images/fb.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/static/talknest/images/gg.png" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/static/talknest/images/gg.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/community_detail.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/community_list.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/create_community.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/create_post.html" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/templates/create_post.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/edit_post.html" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/templates/edit_post.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/templates/home.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/home_guest.html" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/templates/home_guest.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/home_user.html" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/templates/home_user.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/search_advanced.html" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/templates/search_advanced.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/templates/search_results.html" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/templates/search_results.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/talknest/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/talknest/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/login.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="36HTm5y8WaKKUnWXis5YR7vKPoq" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.BCCK1.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/PC/Downloads/BCCK1/templates"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\PC\Downloads\BCCK1\templates" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="BCCK1" type="PythonConfigurationType" factoryName="Python">
+      <module name="BCCK1" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.14 (BCCK)" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\PC\Downloads\BCCK1" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/manage.py" />
+      <option name="PARAMETERS" value="runserver" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-7e47963ff851-f0eec537fc84-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.23892.515" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="bb256213-6d30-4f92-a8c8-24c608f56142" name="Changes" comment="" />
+      <created>1764662653875</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764662653875</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <default-breakpoints>
+        <breakpoint type="python-exception">
+          <properties notifyOnTerminate="true" exception="BaseException">
+            <option name="notifyOnTerminate" value="true" />
+          </properties>
+        </breakpoint>
+      </default-breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

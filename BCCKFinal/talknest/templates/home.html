@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="main-layout">
+    <div class="container mt-4">
+
+  {% if posts %}
+    {% for post in posts %}
+      <div class="post-card-wrapper"
+           onclick="window.location.href='{% url 'post_detail' post.id %}'"
+           style="cursor: pointer;">
+
+        <div class="post-card shadow-sm rounded-4 mb-4 p-3 bg-white border">
+          <!-- HEADER: logo + tên cộng đồng + thời gian + (tuỳ chọn) 3 chấm -->
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex align-items-center">
+              {# Logo cộng đồng #}
+              {% if post.topic and post.topic.logo %}
+                <img src="{{ post.topic.logo.url }}"
+                     class="rounded-circle border d-flex justify-content-center align-items-center me-2"
+                     width="36" height="36"
+                     alt="{{ post.topic.name }}">
+              {% elif post.topic %}
+                <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-2"
+                     style="width:36px; height:36px;">
+                  {{ post.topic.name|slice:":1" }}
+                </div>
+              {% else %}
+                <div class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center me-2"
+                     style="width:36px; height:36px;">
+                  ?
+                </div>
+              {% endif %}
+
+              <div>
+                {% if post.topic %}
+                  <span class="fw-semibold">{{ post.topic.name }}</span><br>
+                {% endif %}
+                <span class="text-muted small">{{ post.created_at|timesince }} ago</span>
+              </div>
+            </div>
+
+            {% if request.user == post.user %}
+            <div class="dropdown" onclick="event.stopPropagation()">
+              <button class="btn btn-light btn-sm rounded-circle"
+                      type="button"
+                      data-bs-toggle="dropdown"
+                      onclick="event.stopPropagation()">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3"
+                  onclick="event.stopPropagation()">
+                <li>
+                  <a class="dropdown-item" href="{% url 'edit_post' post.id %}">
+                    Chỉnh sửa
+                  </a>
+                </li>
+                <li>
+                  <button class="dropdown-item text-danger" type="button"
+                          data-bs-toggle="modal"
+                          data-bs-target="#deletePostModal{{ post.id }}"
+                          onclick="event.stopPropagation()">
+                    Xóa bài viết
+                  </button>
+                </li>
+              </ul>
+            </div>
+            {% endif %}
+          </div>
+
+          {# TITLE #}
+          {% if post.title %}
+            <h5 class="fw-bold mt-2 mb-2">{{ post.title }}</h5>
+          {% endif %}
+
+          {# CONTENT (preview hoặc full tuỳ bạn) #}
+          {% if post.content %}
+            <div class="post-content text-dark mb-2">
+              {{ post.content|safe }}
+            </div>
+          {% endif %}
+
+          {# MEDIA #}
+          {% if post.media_file %}
+            <div class="mt-2">
+              {% if ".mp4" in post.media_file.url|lower %}
+                <video controls class="w-100 rounded-3 shadow-sm">
+                  <source src="{{ post.media_file.url }}" type="video/mp4">
+                </video>
+              {% else %}
+                <img src="{{ post.media_file.url }}" class="img-fluid rounded-3 shadow-sm" alt="Post media">
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {# LINK #}
+          {% if post.link %}
+            <p class="mt-2 mb-0">
+              🔗 <a href="{{ post.link }}" target="_blank" rel="noopener noreferrer">{{ post.link }}</a>
+            </p>
+          {% endif %}
+        </div>
+
+      </div>
+
+      {# ==== MODAL XÓA CHO BÀI NÀY (cần để nút Xóa hoạt động) ==== #}
+      {% if request.user == post.user %}
+      <div class="modal fade" id="deletePostModal{{ post.id }}" tabindex="-1"
+           aria-labelledby="deletePostLabel{{ post.id }}" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header bg-light border-0">
+              <h5 class="modal-title fw-bold" id="deletePostLabel{{ post.id }}">Xóa bài viết</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body text-center">
+              <p>Bạn có chắc chắn muốn xóa bài viết này không?</p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+              <form method="POST" action="{% url 'delete_post' post.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger px-4">Xóa</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {# ==== HẾT MODAL XÓA ==== #}
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">Chưa có bài viết nào.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
+
+<style>
+  .post-card-wrapper {
+    margin-bottom: 1rem;
+  }
+</style>
+
+    <!-- Sidebar trái -->
+    <div class="sidebar">
+        <ul class="menu">
+            <li class="active"><i class="icon"></i> Trang chủ</li>
+            <li class="active"><i class="icon"></i> Phổ biến</li>
+        </ul>
+
+    </div>
+
+
+
+    <!-- Trending -->
+    <div class="trending">
+        <h3>Trending Content</h3>
+        <div class="trend-footer">
+            <P>Về TalkNest</P>
+            <p>Thông tin pháp lý & chính sách</p>
+            <p>Hỗ trợ & liên hệ</p>
+            <p>Cộng đồng & tài nguyên</p>
+            <p>Tiện ích & khác</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+
+  <h2 class="mb-4 fw-bold text-center">Chủ đề hàng đầu</h2>
+  <p class="text-center text-muted mb-5">Khám phá các Chủ đề lớn nhất và sôi động nhất trên TalkNest</p>
+
+  <div class="row g-4">
+    {% for t in topics %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4 hover-card">
+          <div class="card-body">
+
+            <!-- Avatar Topic -->
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar-wrapper me-3">
+                {% if t.logo %}
+                    <img src="{{ t.logo.url }}"
+                        class="rounded-circle"
+                        style="width:48px; height:48px; object-fit:cover;">
+                {% else %}
+                    <div class="avatar bg-light rounded-circle" style="width:48px; height:48px;">
+                        <span class="d-flex align-items-center justify-content-center h-100 text-primary fw-bold">
+                            {{ t.name|slice:":1" }}
+                        </span>
+                    </div>
+                {% endif %}
+              </div>
+
+              <!-- Topic name -->
+              <div>
+                <h5 class="card-title mb-0">
+                  <a href="{% url 'topic_detail' t.topic_id %}"
+                     class="text-decoration-none text-dark fw-semibold">
+                    {{ t.name }}
+                  </a>
+                </h5>
+                <small class="text-muted">Bởi {{ t.created_by.username }}</small>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p class="card-text text-muted" style="min-height:60px;">
+              {{ t.description|truncatechars:100 }}
+            </p>
+
+            <!-- Members -->
+            <p class="text-muted small mb-0">
+               {{ t.members.count }} thành viên
+            </p>
+
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-muted">
+        Chưa có Chủ đề nào. Hãy tạo Chủ đề đầu tiên!
+      </p>
+    {% endfor %}
+  </div>
+
+  <div class="text-center mt-5">
+    <a href="{% url 'create_topic' %}"
+       class="btn btn-primary px-4 py-2 rounded-pill shadow-sm">
+      + Tạo Chủ đề mới
+    </a>
+  </div>
+
+</div>
+
+<style>
+.hover-card:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+.avatar {
+  background: linear-gradient(135deg, #FFD700, #FF9800);
+  color: white;
+  font-size: 20px;
+}
+</style>
+{% endblock %}

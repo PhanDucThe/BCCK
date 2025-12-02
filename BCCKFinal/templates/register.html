@@ -1,0 +1,156 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký | TalkNest</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #FF9A47, #FF4C00);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .register-container {
+            background: white;
+            width: 380px;
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+            animation: fadeIn 0.6s ease;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-row label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        .form-row input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .form-row input:focus {
+            outline: none;
+            border-color: #ff4c00;
+            box-shadow: 0 0 4px rgba(255, 76, 0, 0.5);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff4c00;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #e03f00;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .login-link a {
+            font-weight: 600;
+            color: #ff4c00;
+            text-decoration: none;
+        }
+
+        .errornote {
+            background: #ffe2e2;
+            color: #c10000;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ff3b3b;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="title">Đăng ký</div>
+
+    <!-- Lỗi chung: password mismatch, username trùng,... -->
+    {% if form.errors %}
+        <p class="errornote">
+            Vui lòng kiểm tra lại thông tin đăng ký.
+        </p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-row">
+            <label for="id_username">Tên đăng nhập:</label>
+            {{ form.username }}
+        </div>
+
+        <div class="form-row">
+            <label for="id_email">Email:</label>
+            {{ form.email }}
+        </div>
+
+        <div class="form-row">
+            <label for="id_password1">Mật khẩu:</label>
+            {{ form.password1 }}
+        </div>
+
+        <div class="form-row">
+            <label for="id_password2">Nhập lại mật khẩu:</label>
+            {{ form.password2 }}
+        </div>
+
+        <button type="submit" class="submit-btn">Đăng ký</button>
+
+    </form>
+
+    <div class="login-link">
+        Đã có tài khoản? <a href="{% url 'login' %}">Đăng nhập</a>
+    </div>
+
+</div>
+
+</body>
+</html>

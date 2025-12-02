@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/topic.css' %}">
+
+<div class="container">
+
+  <form id="createForm" method="POST" enctype="multipart/form-data" class="reddit-card">
+    {% csrf_token %}
+
+    <!-- BƯỚC 1: NHẬP TÊN -->
+    <div id="step1">
+        <h3 class="fw-bold mb-2">Tạo Chủ đề mới</h3>
+        <p class="text-muted small mb-4">Tên chủ đề phải là duy nhất.</p>
+
+        <div class="position-relative mb-3">
+            <div class="form-floating">
+                <input id="topic_name" type="text" name="topic_name_input" class="form-control"
+                       placeholder="Nhập tên..." maxlength="21"
+                       oninput="handleNameInput()">
+                <label for="topic_name">Tên Chủ đề <span class="required-star">*</span></label>
+
+                <!-- Chỉ hiện khi trùng tên chính xác -->
+                <div id="name-error-msg" class="invalid-feedback" style="font-weight: 600;">
+                    Tên chủ đề này đã tồn tại! Vui lòng chọn tên khác.
+                </div>
+            </div>
+        </div>
+
+        <!-- ĐÃ XÓA div suggestion-box -->
+
+        <div class="position-relative mb-3">
+            <div class="form-floating">
+                <textarea id="topic_desc" class="form-control" style="height: 120px"
+                          placeholder="Mô tả..." maxlength="500"
+                          oninput="handleDescInput()"></textarea>
+                <label for="topic_desc">Mô tả <span class="required-star">*</span></label>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="step-dots">
+                <div class="dot active"></div><div class="dot"></div>
+            </div>
+            <button type="button" class="btn btn-reddit-primary" onclick="nextStepImage()">Tiếp</button>
+        </div>
+    </div>
+
+    <!-- BƯỚC 2: HÌNH ẢNH (Giữ nguyên) -->
+    <div id="stepImage" class="d-none">
+        <h3 class="fw-bold mb-2">Phong cách</h3>
+        <p class="text-muted small mb-4">Thêm hình ảnh để nổi bật hơn.</p>
+
+        <div class="row">
+            <div class="col-md-5">
+                <div class="p-3 bg-light rounded mb-3 d-flex justify-content-between align-items-center">
+                    <div><div class="fw-bold small">Biểu ngữ</div><div class="small text-muted">Ảnh bìa ngang</div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="document.getElementById('banner_input').click()">Thêm</button>
+                </div>
+                <input type="file" name="banner" id="banner_input" accept="image/*" class="d-none" onchange="previewImage(this, 'banner_preview')">
+
+                <div class="p-3 bg-light rounded mb-3 d-flex justify-content-between align-items-center">
+                    <div><div class="fw-bold small">Biểu tượng</div><div class="small text-muted">Ảnh đại diện tròn</div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="document.getElementById('logo_input').click()">Thêm</button>
+                </div>
+                <input type="file" name="logo" id="logo_input" accept="image/*" class="d-none" onchange="previewImage(this, 'logo_preview')">
+            </div>
+
+            <div class="col-md-7">
+                <div class="border rounded overflow-hidden shadow-sm">
+                    <img id="banner_preview" src="{% static 'img/default_banner.png' %}" style="width:100%; height:80px; object-fit:cover;">
+                    <div class="px-3 pb-3" style="margin-top:-20px;">
+                        <div class="d-flex align-items-end mb-2">
+                            <img id="logo_preview" src="{% static 'img/default_community.png' %}"
+                                 style="width:50px; height:50px; border-radius:50%; border:3px solid white; background:white;">
+                            <div class="ms-2 mb-1 fw-bold text-dark" id="preview_name">t/TenChuDe</div>
+                        </div>
+                        <div id="preview_desc" class="small text-muted">Mô tả sẽ hiện ở đây.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="step-dots">
+                <div class="dot"></div><div class="dot active"></div>
+            </div>
+            <div>
+                <button type="button" class="btn btn-reddit-secondary" onclick="backToStep1()">Quay lại</button>
+                <button type="button" class="btn btn-reddit-primary" onclick="submitForm()">Tạo Chủ đề</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Input -->
+    <input type="hidden" name="name" id="input_name">
+    <input type="hidden" name="description" id="input_description">
+
+  </form>
+</div>
+
+<script>
+/* ===========================
+   SCRIPT ĐÃ TỐI GIẢN
+=========================== */
+
+let topicNameExists = false;
+
+function handleNameInput() {
+    const nameInput = document.getElementById("topic_name");
+    const val = nameInput.value.trim();
+
+    // Preview
+    document.getElementById("preview_name").innerText = val ? "t/" + val : "t/TenChuDe";
+
+    if (val.length < 2) {
+        topicNameExists = false;
+        nameInput.classList.remove('is-invalid');
+        return;
+    }
+
+    // Check trùng
+    fetch("/ajax/check-topic/?name=" + encodeURIComponent(val))
+        .then(response => response.json())
+        .then(data => {
+            if (data.exists) {
+                // Nếu trùng: Bật cờ true + hiện đỏ
+                topicNameExists = true;
+                nameInput.classList.add('is-invalid');
+            } else {
+                // Nếu không trùng: Tắt cờ + xóa đỏ
+                topicNameExists = false;
+                nameInput.classList.remove('is-invalid');
+            }
+        })
+        .catch(err => console.error(err));
+}
+
+function handleDescInput() {
+    const val = document.getElementById("topic_desc").value;
+    document.getElementById("preview_desc").innerText = val || "Mô tả sẽ hiện ở đây.";
+}
+
+function nextStepImage() {
+    const name = document.getElementById("topic_name").value.trim();
+    const desc = document.getElementById("topic_desc").value.trim();
+
+    if (!name || !desc) {
+        alert("Vui lòng điền đủ Tên và Mô tả!");
+        return;
+    }
+
+    if (topicNameExists) {
+        alert("Tên chủ đề này đã tồn tại. Vui lòng đổi tên khác!");
+        document.getElementById("topic_name").focus();
+        return;
+    }
+
+    document.getElementById("step1").classList.add("d-none");
+    document.getElementById("stepImage").classList.remove("d-none");
+}
+
+function backToStep1() {
+    document.getElementById("stepImage").classList.add("d-none");
+    document.getElementById("step1").classList.remove("d-none");
+}
+
+function previewImage(input, targetId) {
+    const file = input.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = e => document.getElementById(targetId).src = e.target.result;
+        reader.readAsDataURL(file);
+    }
+}
+
+function submitForm() {
+    document.getElementById("input_name").value = document.getElementById("topic_name").value.trim();
+    document.getElementById("input_description").value = document.getElementById("topic_desc").value.trim();
+    document.getElementById("createForm").submit();
+}
+</script>
+
+{% endblock %}

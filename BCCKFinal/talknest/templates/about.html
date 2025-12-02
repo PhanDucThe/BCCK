@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'about.css' %}">
+
+<div class="about-container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+    <div class="hero-left">
+        <h1 class="hero-title">TalkNest – Cộng đồng lập trình mở của Việt Nam</h1>
+
+        <p class="hero-desc">
+            TalkNest là một nền tảng diễn đàn hiện đại dành cho cộng đồng lập trình viên,
+            nơi mọi người có thể chia sẻ kiến thức, đặt câu hỏi, góp ý, và kết nối với nhau thông qua một không gian mở, thân thiện và dễ sử dụng.
+        </p>
+
+        <a href="#" class="hero-btn">Tham gia cộng đồng</a>
+    </div>
+
+    <div class="hero-right">
+        <img src="{% static 'talknest/images/logo.png' %}" class="hero-logo">
+    </div>
+    </section>
+
+
+
+    <!-- MISSION -->
+    <section class="mission">
+        <h2>Sứ mệnh của TalkNest</h2>
+        <p>
+            Chúng tôi tạo ra không gian giúp tri thức lan tỏa, nơi các lập trình viên hỗ trợ nhau,
+            chia sẻ kinh nghiệm thực tế và phát triển nghề nghiệp.
+        </p>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <h3>🤝 Cộng đồng mở</h3>
+                <p>Tất cả mọi người đều có thể đóng góp, chia sẻ và tương tác.</p>
+            </div>
+
+            <div class="mission-card">
+                <h3>📚 Kho tri thức đa dạng</h3>
+                <p>Bài viết, hướng dẫn, Q&A từ lập trình viên mọi lĩnh vực.</p>
+            </div>
+
+            <div class="mission-card">
+                <h3>🚀 Hỗ trợ phát triển</h3>
+                <p>Không gian để học tập, hỏi đáp, nhận góp ý, tìm đồng đội.</p>
+            </div>
+
+            <div class="mission-card">
+                <h3>🌐 Các chủ đề</h3>
+                <p>AI, Web Dev, Mobile, Game Dev, Data Science,… tất cả đều có mặt.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES (giống style Reddit) -->
+    <section class="features">
+        <h2>Tính năng nổi bật</h2>
+
+        <div class="feature-list">
+
+            <div class="feature-card">
+                <h3>📝 Bài viết & Thảo luận</h3>
+                <p>Chia sẻ kiến thức, hướng dẫn, bài viết dài hoặc ngắn theo chủ đề bạn quan tâm.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>💬 Hệ thống Q&A</h3>
+                <p>Đặt câu hỏi và nhận giải đáp từ cộng đồng — nhanh chóng và chất lượng.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔥 Trending</h3>
+                <p>Xem các bài đang hot nhất cộng đồng, cập nhật theo thời gian thực.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🏷 Cộng đồng (Communities)</h3>
+                <p>Tạo cộng đồng riêng như: PythonVN, JSHub, AI4VN, GameVN,...</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>👍 Hệ thống vote</h3>
+                <p>Upvote nội dung chất lượng – giống Reddit – để nội dung tốt được nổi lên.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔔 Thông báo thông minh</h3>
+                <p>Theo dõi chủ đề, người dùng, chủ đề mà bạn quan tâm.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JOIN -->
+    <section class="join-box">
+        <div class="join-section">
+            <h2 class="join-title">Hãy tham gia cùng chúng tôi</h2>
+            <p class="join-desc">
+                Trở thành một phần của cộng đồng lập trình lớn mạnh nhất Việt Nam.
+            </p>
+
+            <a href="{% url 'register' %}" class="join-btn">
+                Tạo tài khoản ngay
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

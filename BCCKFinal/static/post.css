@@ -1,0 +1,249 @@
+/* 1. KHUNG CHỨA BÊN NGOÀI: Cố định chiều cao và nền */
+.post-media-wrapper {
+    position: relative;
+    width: 100%;
+    /* 💥 Đặt chiều cao cố định cho khung (ví dụ: 500px như Reddit) */
+    height: 500px !important;
+    max-height: 500px !important;
+    border-radius: 12px !important;
+    overflow: hidden !important; /* Rất quan trọng để cắt bỏ phần tràn ra */
+    margin-top: 12px;
+    /* 🎨 Nền đen/xám để fill khoảng trống như Reddit */
+    background-color: #000000 !important; /* Màu đen hoàn toàn */
+}
+
+/* 2. BACKGROUND BLUR (Nếu có): Đảm bảo nằm dưới media chính */
+.post-media-background {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(25px) brightness(0.5);
+    transform: scale(1.3);
+    z-index: 1; /* Đảm bảo nằm dưới media chính */
+}
+
+/* 3. MEDIA CHÍNH (VIDEO/IMG): Buộc lấp đầy khung cha và giữ tỉ lệ */
+/* 3. MEDIA CHÍNH (VIDEO/IMG): Buộc lấp đầy khung cha và giữ tỉ lệ */
+.post-media-main {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    z-index: 2;
+    background: transparent !important;
+    display: block !important;
+    min-height: 0 !important;
+
+    /* 💥 QUAN TRỌNG: Thêm góc bo tròn */
+    border-radius: 12px !important;
+}
+
+/* Placeholder khi không có media (đảm bảo chiều cao đồng nhất) */
+.post-media-placeholder {
+    width: 100%;
+    height: 500px; /* Bằng với height của post-media-wrapper */
+    background-color: #f0f2f5;
+    border-radius: 12px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #888;
+    font-size: 1.2rem;
+    font-style: italic;
+    border: 1px dashed #ccc;
+}
+
+/* Custom CSS cho Lightbox Modal */
+.modal-backdrop.fade {
+    opacity: 0.9; /* Làm nền rất tối */
+}
+
+/* Đảm bảo Modal trong suốt, không viền để chỉ thấy ảnh */
+#mediaModal .modal-content {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+/* Đảm bảo nội dung modal căn giữa và chiếm hết màn hình */
+#mediaModal .modal-dialog {
+    max-width: none !important;
+    width: 95vw;
+}
+
+#mediaModal .modal-body {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* TRONG post.css */
+
+/* Quy tắc mới để fix chiều cao placeholder */
+.post-media-placeholder {
+    width: 100%;
+    min-height: 120px !important; /* Dùng MIN-HEIGHT để nó co lại */
+    height: auto !important;
+    /* ... các quy tắc khác cho màu nền và border ... */
+}
+
+/* Các quy tắc liên quan đến bài viết (Di chuyển từ khối <style> của community_detail.html) */
+
+.post-card { transition: 0.2s; }
+.post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.user-avatar { /* ... */ }
+.post-content { /* ... */ }
+
+.post-card img,
+.post-card video {
+    border-radius: 10px;
+    margin-top: 8px;
+}
+
+/* ====== VOTE (Di chuyển vào post.css) ====== */
+.btn-vote { /* ... */ }
+.btn-vote:hover { /* ... */ }
+.btn-dislike { /* ... */ }
+
+/* ====== BÁO CÁO (Di chuyển vào post.css) ====== */
+.btn-report { /* ... */ }
+.btn-report:hover { /* ... */ }
+.btn-report-submit { /* ... */ }
+.btn-report-submit:hover { /* ... */ }
+
+/* FIX MODAL Z-INDEX (Rất quan trọng cho Lightbox) */
+.modal {
+    z-index: 99999 !important;
+}
+.modal-backdrop.show {
+    z-index: 99998 !important;
+}
+
+/* ... và các quy tắc khác liên quan đến bài viết ... */
+/* Tăng độ nổi cho các nút trong Modal */
+.modal-content .btn-close-white,
+.dropdown-menu-dark .dropdown-item {
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* TRONG post.css */
+
+/* 💥 TẠO KIỂU NÚT HÀNH ĐỘNG ĐỒNG BỘ (Upvote, Downvote, Comment) */
+.btn-vote-unified {
+    /* Kiểu dáng Pill Button của Báo cáo */
+    background: white; /* Nền trắng cho các nút vote/comment */
+    border: 1px solid #ff6b1a; /* Viền cam */
+    color: #ff6b1a; /* Chữ cam */
+    border-radius: 999px; /* Pill button */
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-vote-unified:hover {
+    background: #fff3ec; /* Nền cam nhạt khi hover */
+    color: #ff6b1a;
+    border-color: #ff6b1a;
+}
+
+/* 🚨 NÚT BÁO CÁO (Đảm bảo nó vẫn là màu cam ĐẶC) */
+/* (Giả sử bạn đã có style cho .btn-report nền cam) */
+
+/* 💥 Điều chỉnh khối bao bọc tổng thể để căn chỉnh */
+.vote-actions-compact {
+    gap: 8px !important;
+    align-items: center;
+}
+
+
+/* CSS TỐI THIỂU CHO ACTION BAR (Thêm vào post.css hoặc <style> cục bộ) */
+
+/* NÚT ICON TỐI GIẢN */
+.btn-action-icon {
+    background: none;
+    border: none;
+    color: #888;
+    padding: 0 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    transition: color 0.15s;
+    display: inline-flex;
+    align-items: center;
+}
+.btn-action-icon i {
+    font-size: 1.1rem;
+}
+.btn-action-icon:hover {
+    color: #ff6b1a;
+}
+
+/* NÚT COMMENT/REPORT (Kiểu dáng text link) */
+.btn-comment-action {
+    color: #4b5563 !important; /* Màu chữ */
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+.btn-comment-action:hover {
+    color: #ff6b1a !important;
+}
+
+.score-text-display {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #222 !important;
+    margin: 0 5px;
+}
+
+
+/* TRONG post.css */
+
+/* 💥 KIỂU DÁNG NÚT PILL ĐỒNG BỘ (Upvote/Downvote/Comment) */
+/* TRONG post.css */
+
+/* 💥 KIỂU DÁNG NÚT PILL ĐỒNG BỘ (Upvote/Downvote/Comment) */
+.btn-vote-pill,
+.btn-comment-pill,
+.btn-report {
+    /* 💥 ĐÃ SỬA: Thêm viền 1px màu cam */
+    border: 1px solid #ff6b1a !important;
+
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+
+    /* MÀU NỀN VÀ CHỮ: Đảm bảo nền trắng, chữ cam cho vote/comment */
+    background: white !important;
+    color: #ff6b1a !important;
+}
+
+.btn-vote-pill span {
+    margin-left: 5px;
+}
+
+.btn-vote-pill:hover,
+.btn-comment-pill:hover {
+    background: #fff3ec; /* Nền cam nhạt khi hover */
+    border-color: #ff6b1a;
+    color: #ff6b1a;
+}

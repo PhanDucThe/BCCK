@@ -1,0 +1,815 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="post-detail-container">
+
+     <div class="post-box shadow-sm rounded-3 p-4 bg-white mb-4 position-relative">
+        {# 💥 KHỐI MỚI: NÚT QUAY LẠI NGANG HÀNG VÀ HỢP NHẤT HEADER #}
+        <div class="post-header-top-row d-flex align-items-center">
+
+            {# 1. PHẦN QUAY LẠI (TRÁI): SỬ DỤNG HISTORY.BACK() #}
+            <div class="d-flex align-items-center me-3">
+                <a href="#"
+                   onclick="event.preventDefault(); window.history.back();"
+                   class="btn-back-circle d-inline-flex align-items-center justify-content-center">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="d-flex align-items-center flex-grow-1">
+                {# 🚨 XÓA: <hr class="d-none d-md-block vr mx-3"> nếu bạn không muốn đường kẻ đứng #}
+                {# 2. PHẦN HEADER BÀI VIẾT CHÍNH #}
+                <div class="d-flex align-items-center justify-content-between w-100">
+
+                    <div class="d-flex align-items-center">
+                        {% if post.topic and post.topic.logo %}
+                        <img src="{{ post.topic.logo.url }}"
+                            class="post-avatar rounded-circle me-2"
+                            width="36" height="36" alt="{{ post.topic.name }}">
+                        {% elif post.topic%}
+                        <div class="post-avatar rounded-circle bg-primary text-white d-flex justify-content-center align-items-center me-2"
+                            style="width:36px; height:36px;">
+                            {{ post.topic.name|slice:":1" }}
+                        </div>
+                        {% else %}
+                        <div class="post-avatar rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center me-2"
+                            style="width:36px; height:36px;">
+                            ?
+                        </div>
+                        {% endif %}
+
+                        <div class="ms-2 small">
+                            {% if post.topic %}
+                                <a href="{% url 'topic_detail' post.topic.topic_id %}" class="fw-semibold text-dark text-decoration-none d-block">
+                                    r/{{ post.topic.name }}
+                                </a>
+                                <span class="text-muted small">
+                                     • Đăng bởi
+                                     <a href="{% url 'profile' %}" class="text-muted text-decoration-none">
+                                         {{ post.user.username }}
+                                     </a>
+                                     • {{ post.created_at|timesince }} trước
+                                </span>
+                            {% else %}
+                                <span class="fw-semibold">{{ post.user.username }}</span>
+                                <span class="text-muted small">• {{ post.created_at|timesince }} trước</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if request.user == post.user %}
+                    <div class="dropdown">
+                        <button class="btn btn-light btn-sm rounded-circle" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+                            <li><a class="dropdown-item" href="{% url 'edit_post' post.id %}">Chỉnh sửa</a></li>
+                            <li><button class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#deletePostModal{{ post.id }}">Xóa bài viết</button></li>
+                            <li>
+          <button class="dropdown-item btn-dropdown-save"
+                  id="dropdown-save-{{ post.id }}"
+                  data-id="{{ post.id }}"
+                  data-saved="{{ post.is_saved|yesno:'true,false' }}">
+              {% if post.is_saved %}Bỏ lưu bài viết{% else %}Lưu bài viết{% endif %}
+          </button>
+        </li>
+      </li>
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+        <h2 class="mb-2">{{ post.title }}</h2>
+
+        <div class="post-content">
+            {{ post.content|safe }}
+            <!-- MEDIA (ẢNH / VIDEO) -->
+{% if post.media_file %}
+{# 💥 ÁP DỤNG POST MEDIA WRAPPER VỚI CSS CỐ ĐỊNH CHIỀU CAO #}
+<div class="post-media-wrapper mt-3">
+
+    {# BACKGROUND BLUR LAYER #}
+    {% if not ".mp4" in post.media_file.url|lower %}
+    <div class="post-media-background"
+         style="background-image: url('{{ post.media_file.url }}');"></div>
+    {% endif %}
+
+    {# MEDIA CHÍNH #}
+    {% if ".mp4" in post.media_file.url|lower %}
+      <video controls class="post-media-main" preload="metadata"
+        style="position: absolute !important; height: 100% !important; width: 100% !important; object-fit: contain !important; min-height: 0 !important; border-radius: 12px !important;">
+        <source src="{{ post.media_file.url }}" type="video/mp4">
+      </video>
+    {% else %}
+      {# 💥 ẢNH: THÊM LIGHTBOX MODAL #}
+      <a href="#"
+         data-bs-toggle="modal"
+         data-bs-target="#mediaModal{{ post.id }}"
+         style="cursor: pointer; position: absolute !important; height: 100% !important; width: 100% !important; z-index: 3;">
+        <img src="{{ post.media_file.url }}"
+             class="post-media-main"
+             alt="Post media"
+             style="position: absolute !important; height: 100% !important; width: 100% !important; object-fit: contain !important; min-height: 0 !important; border-radius: 12px !important;">
+      </a>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- LINK ĐÍNH KÈM -->
+{% if post.link %}
+    <p class="mt-3">
+        🔗 <a href="{{ post.link }}" target="_blank" rel="noopener noreferrer">
+            {{ post.link }}
+        </a>
+    </p>
+{% endif %}
+              <!-- NÚT TƯƠNG TÁC -->
+    <div class="mt-3 d-flex align-items-center gap-2" onclick="event.stopPropagation()">
+      <div class="d-flex align-items-center gap-2">
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'vote_post' post.id %}" class="d-flex align-items-center gap-2 mb-0">
+          {% csrf_token %}
+          <button type="submit" name="value" value="up" class="btn-pill-action btn-like btn-like">
+            <i class="fa-solid fa-thumbs-up"></i>
+            <span>{{ post.upvotes_count }}</span>
+          </button>
+
+          <button type="submit" name="value" value="down" class="btn-pill-action btn-like btn-dislike">
+            <i class="fa-solid fa-thumbs-down"></i>
+            <span>{{ post.downvotes_count }}</span>
+          </button>
+        </form>
+
+        <a href="{% url 'post_detail' post.id %}#comments" class="btn-pill-action btn-like btn-comment ms-2">
+          <i class="fa-regular fa-comment"></i>
+          <span>{{ post.comments.count }}</span>
+        </a>
+
+        <div class="share-wrapper">
+          <a class="btn-pill-action btn-like btn-share"
+             data-url="{% url 'post_detail' post.id %}">
+             <i class="fa-solid fa-share"></i> Chia sẻ
+          </a>
+          <div class="share-menu d-none">
+            <div class="share-item share-facebook">
+              <i class="fa-brands fa-facebook"></i>
+              <span>Chia sẻ Facebook</span>
+            </div>
+            <div class="share-item share-zalo">
+              <img src="{% static 'talknest/images/zalo.png' %}"
+                   style="width:20px; height:20px; object-fit:contain; margin-top:-2px;">
+              <span>Chia sẻ Zalo</span>
+            </div>
+            <div class="share-item share-copy">
+              <i class="fa-solid fa-link"></i>
+              <span>Sao chép liên kết</span>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <small class="text-muted ms-2">
+          <a href="{% url 'login' %}">Đăng nhập</a> để tương tác bài viết.
+        </small>
+      {% endif %}
+    </div>
+
+<!-- ⭐⭐⭐ THÊM NÚT BÁO CÁO TẠI ĐÂY ⭐⭐⭐ -->
+<div class="d-flex align-items-center">
+    {% if user.is_authenticated %}
+    <button type="button"
+            class="btn-report"
+            data-bs-toggle="modal"
+            data-bs-target="#reportPostModal{{ post.id }}">
+      Báo cáo
+    </button>
+  {% else %}
+    <small class="text-muted">
+      <a href="{% url 'login' %}">Đăng nhập</a> để báo cáo bài viết.
+    </small>
+  {% endif %}
+</div>
+<!-- ⭐⭐⭐ END NÚT BÁO CÁO ⭐⭐⭐ -->
+
+  </div>  <!-- END post-card -->
+
+<!-- ⭐⭐⭐ MODAL BÁO CÁO ⭐⭐⭐ -->
+<div class="modal fade" id="reportPostModal{{ post.id }}" tabindex="-1"
+     aria-labelledby="reportPostLabel{{ post.id }}" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header bg-light border-0">
+        <h5 class="modal-title fw-bold" id="reportPostLabel{{ post.id }}">
+          Báo cáo bài viết
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+      </div>
+
+      <form method="post" action="{% url 'report_post' post.id %}">
+        {% csrf_token %}
+        <div class="modal-body">
+
+          <p class="small text-muted mb-2">
+            Hãy chọn lý do bạn cho rằng bài viết này vi phạm:
+          </p>
+
+          <div class="mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonSpam{{ post.id }}" value="spam" checked>
+              <label class="form-check-label" for="reasonSpam{{ post.id }}">
+                Spam / Quảng cáo
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonOffensive{{ post.id }}" value="offensive">
+              <label class="form-check-label" for="reasonOffensive{{ post.id }}">
+                Ngôn từ thù ghét / xúc phạm
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonNsfw{{ post.id }}" value="nsfw">
+              <label class="form-check-label" for="reasonNsfw{{ post.id }}">
+                Nội dung nhạy cảm / người lớn
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonWrong{{ post.id }}" value="wrong_community">
+              <label class="form-check-label" for="reasonWrong{{ post.id }}">
+                Sai chủ đề / sai cộng đồng
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="reason"
+                     id="reasonOther{{ post.id }}" value="other">
+              <label class="form-check-label" for="reasonOther{{ post.id }}">
+                Lý do khác
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small" for="detail{{ post.id }}">
+              Mô tả thêm (tuỳ chọn)
+            </label>
+            <textarea class="form-control" id="detail{{ post.id }}"
+                      name="detail" rows="3"
+                      placeholder="Bạn có thể mô tả chi tiết hơn về vi phạm..."></textarea>
+          </div>
+
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn tn-btn-secondary" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-report-submit">Gửi báo cáo</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- ⭐⭐⭐ END MODAL ⭐⭐⭐ -->
+
+    <!-- COMMENT BOX COLLAPSED -->
+   <hr class="mt-4 mb-3"> <div id="comments">
+
+        <div id="comment-collapsed" class="collapsed-box">
+            <span>Chia sẻ suy nghĩ của bạn...</span>
+        </div>
+
+        <!-- COMMENT FORM HIDDEN -->
+        <form id="comment-form" method="POST" style="display:none;">
+            {% csrf_token %}
+            <textarea name="content" class="form-control" rows="4" placeholder="Chia sẻ suy nghĩ của bạn..."></textarea>
+            <div class="text-end mt-2">
+                <button type="button" class="btn btn-light" id="cancel-btn">Hủy</button>
+                <button class="btn btn-primary">Bình luận</button>
+            </div>
+        </form>
+
+        <hr>
+
+        <!-- LIST COMMENT -->
+        <h5>{{ comments|length }} bình luận</h5>
+
+        {% for c in comments %}
+        <div class="comment-item mb-3 p-2 rounded-3 border bg-white" id="comment-{{ c.id }}">
+
+    <div class="d-flex justify-content-between align-items-start">
+
+      <!-- USER + TIME -->
+      <div>
+        <strong>{{ c.user.username }}</strong>
+        <span class="text-muted small ms-2">{{ c.created_at|timesince }} trước</span>
+      </div>
+
+      <!-- 3 CHẤM CHỈ HIỆN CHO COMMENT CỦA USER -->
+      {% if user.id == c.user.id %}
+      <div class="dropdown">
+        <button class="btn btn-sm bg-light rounded-circle" type="button"
+                data-bs-toggle="dropdown">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+          <li>
+            <button class="dropdown-item"
+                    onclick="startEdit({{ c.id }})">
+              Sửa bình luận
+            </button>
+          </li>
+
+          <li>
+            <a class="dropdown-item text-danger"
+               onclick="return confirm('Bạn có chắc muốn xoá bình luận này?')"
+               href="{% url 'delete_comment' c.id %}">
+              Xóa bình luận
+            </a>
+          </li>
+        </ul>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- Nội dung comment -->
+<div id="comment-view-{{ c.id }}">
+  <p class="mb-0">{{ c.content|linebreaks }}</p>
+</div>
+
+<!-- FORM SỬA COMMENT – ẨN MẶC ĐỊNH -->
+<form method="POST"
+      action="{% url 'update_comment' c.id %}"
+      id="comment-edit-{{ c.id }}"
+      class="d-none mt-2">
+
+    {% csrf_token %}
+    <textarea name="content" rows="3" class="form-control">{{ c.content }}</textarea>
+
+    <div class="mt-2 d-flex gap-2">
+      <button type="button"
+              class="btn btn-light btn-sm"
+              onclick="cancelEdit({{ c.id }})">
+        Hủy
+      </button>
+
+      <button type="submit"
+              class="btn btn-primary btn-sm">
+        Lưu nội dung sửa
+      </button>
+    </div>
+</form>
+
+    <!-- nút trả lời -->
+    {% if user.is_authenticated %}
+      <button type="button"
+        class="btn btn-link btn-sm reply-btn reply-toggle"
+        data-comment-id="{{ c.id }}">
+            Trả lời
+        </button>
+
+    {% endif %}
+
+    <!-- form trả lời (ẩn) -->
+    {% if user.is_authenticated %}
+    <form method="POST"
+          class="reply-form mt-2 d-none"
+          id="reply-form-{{ c.id }}">
+      {% csrf_token %}
+      <input type="hidden" name="parent_id" value="{{ c.id }}">
+      <textarea name="content" rows="2" class="form-control"
+                placeholder="Viết câu trả lời của bạn..."></textarea>
+      <div class="text-end mt-1">
+        <button type="button"
+                class="btn btn-light btn-sm cancel-reply"
+                data-comment-id="{{ c.id }}">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-sm">Trả lời</button>
+      </div>
+    </form>
+    {% endif %}
+
+    <!-- replies -->
+    {% for r in c.replies.all %}
+    <div class="comment-reply mt-2 ms-4 p-2 rounded-3 border bg-light" id="comment-{{ r.id }}">
+
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <strong>{{ r.user.username }}</strong>
+            <span class="text-muted small ms-2">{{ r.created_at|timesince }} trước</span>
+        </div>
+
+        {% if user.id == r.user.id %}
+        <div class="dropdown">
+            <button class="btn btn-sm bg-light rounded-circle" type="button"
+                    data-bs-toggle="dropdown">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+                <li>
+                    <button class="dropdown-item"
+                            onclick="startEditReply({{ r.id }})">
+                        Sửa trả lời
+                    </button>
+                </li>
+
+                <li>
+                    <a class="dropdown-item text-danger"
+                       onclick="return confirm('Bạn chắc chắn muốn xoá trả lời này?')"
+                       href="{% url 'delete_comment' r.id %}">
+                        Xóa trả lời
+                    </a>
+                </li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- VIEW MODE -->
+    <div id="reply-view-{{ r.id }}">
+        <p class="mb-0">{{ r.content|linebreaks }}</p>
+    </div>
+
+    <!-- EDIT MODE (hidden) -->
+    <form method="POST"
+          action="{% url 'update_comment' r.id %}"
+          id="reply-edit-{{ r.id }}"
+          class="d-none mt-2">
+        {% csrf_token %}
+        <textarea name="content" rows="2" class="form-control">{{ r.content }}</textarea>
+
+        <div class="mt-2 d-flex gap-2">
+            <button type="button"
+                    class="btn btn-light btn-sm"
+                    onclick="cancelEditReply({{ r.id }})">
+                Hủy
+            </button>
+
+            <button type="submit"
+                    class="btn btn-primary btn-sm">
+                Lưu
+            </button>
+        </div>
+    </form>
+
+</div>
+{% endfor %}
+
+
+  </div>
+{% empty %}
+  <p>Chưa có bình luận nào. Hãy là người đầu tiên!</p>
+{% endfor %}
+    </div>
+
+</div>
+{% if post.media_file and not ".mp4" in post.media_file.url|lower %}
+<!-- ⭐ LIGHTBOX MODAL XEM ẢNH ⭐ -->
+<div class="modal fade" id="mediaModal{{ post.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-transparent border-0">
+
+            <div class="modal-body p-0 d-flex justify-content-center align-items-center">
+
+                <!-- Nút đóng -->
+                <button type="button"
+                        class="btn-close btn-close-white position-absolute top-0 end-0 m-3"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                        style="z-index: 1056; filter: drop-shadow(0 0 3px black);">
+                </button>
+
+                <!-- Ảnh lớn -->
+                <img src="{{ post.media_file.url }}"
+                     class="img-fluid"
+                     style="max-height: 90vh; object-fit: contain;"
+                     alt="Post media">
+
+                <!-- Menu thao tác (3 chấm) -->
+                <div class="dropdown position-absolute top-0 end-0 mt-3 me-5" style="z-index:1055;">
+                    <button class="btn btn-dark btn-sm rounded-circle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            style="width:36px; height:36px; display:flex; align-items:center; justify-content:center; background-color: rgba(0,0,0,0.4);">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-dark shadow-lg border-0 rounded-3 dropdown-menu-end">
+
+                        <!-- Tải ảnh -->
+                        <li>
+                            <a href="{{ post.media_file.url }}"
+                               download="{{ post.id }}_image.jpg"
+                               class="dropdown-item d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-download"></i> Lưu ảnh
+                            </a>
+                        </li>
+
+                        <!-- Xóa ảnh - chỉ chủ bài viết -->
+                        {% if request.user == post.user %}
+                        <li>
+                            <button type="button"
+                                    class="dropdown-item text-danger d-flex align-items-center gap-2"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmDeleteMediaModal{{ post.id }}">
+                                <i class="fa-solid fa-trash"></i> Xóa ảnh
+                            </button>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<style>
+
+  /* ====== MÀU CAM CHO TẤT CẢ NÚT PRIMARY ====== */
+  .btn-primary {
+      background-color: #ff6b1a !important;
+      border-color: #ff6b1a !important;
+      color: #fff !important;
+  }
+
+  .btn-primary:hover {
+      background-color: #ff863d !important;
+      border-color: #ff863d !important;
+      color: #fff !important;
+  }
+
+  .btn-primary:active,
+  .btn-primary:focus {
+      background-color: #e95f11 !important;
+      border-color: #e95f11 !important;
+      color: #fff !important;
+      box-shadow: 0 0 0 0.25rem rgba(255, 107, 26, 0.35) !important;
+  }
+
+  /* ====== NÚT HỦY – TRẮNG NHƯ REDDIT ====== */
+  .btn-light {
+      background-color: #f3f3f3 !important;
+      border: 1px solid #e0e0e0 !important;
+      color: #333 !important;
+  }
+
+  .btn-light:hover {
+      background-color: #ececec !important;
+      color: #000 !important;
+  }
+
+  /* Nút TRẢ LỜI dạng text màu cam, không pill */
+.reply-btn {
+    color: #ff6b1a !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    text-decoration: none !important;
+}
+
+.reply-btn:hover {
+    color: #ff863d !important;
+    text-decoration: underline !important;
+}
+  /* ====== NÚT 3 CHẤM ====== */
+  .dropdown .btn-sm.bg-light {
+      background-color: #fff !important;
+      border: 1px solid #ddd !important;
+  }
+
+  .dropdown-menu .dropdown-item:hover {
+      background-color: #fff3e8 !important; /* cam nhẹ */
+      color: #ff6b1a !important;
+  }
+
+  /* ====== SPACING CHO NÚT HỦY / LƯU ====== */
+  .comment-item .d-flex.gap-2 button {
+      margin-right: 8px;
+  }
+
+  /* ====== NÚT TRẢ LỜI BÊN DƯỚI COMMENT ====== */
+  .reply-btn {
+      margin-top: 6px;
+      font-size: 0.85rem;
+  }
+  /* Nút mũi tên quay lại */
+.btn-back-circle {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffe4d1;   /* cam nhạt pastel */
+    border-radius: 50%;
+    border: none;
+
+    color: #ff6b1a !important;   /* màu cam */
+    text-decoration: none !important;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn-back-circle i {
+    color: #ff6b1a !important;   /* màu cam cho icon */
+}
+
+.btn-back-circle:hover {
+    background-color: #ffd1b3 !important; /* hover cam đậm hơn */
+    text-decoration: none !important;
+}
+
+.btn-back-circle:focus,
+.btn-back-circle:active {
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: #ffbe99 !important;
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const collapsed = document.getElementById("comment-collapsed");
+    const form = document.getElementById("comment-form");
+    const cancel = document.getElementById("cancel-btn");
+
+    collapsed.addEventListener("click", function() {
+        collapsed.style.display = "none";
+        form.style.display = "block";
+    });
+
+    cancel.addEventListener("click", function() {
+        form.style.display = "none";
+        collapsed.style.display = "block";
+    });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // toggle form reply
+  document.querySelectorAll(".reply-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const id = this.dataset.commentId;
+      const form = document.getElementById("reply-form-" + id);
+      if (form) {
+        form.classList.remove("d-none");
+        form.querySelector("textarea").focus();
+      }
+    });
+  });
+
+  document.querySelectorAll(".cancel-reply").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const id = this.dataset.commentId;
+      const form = document.getElementById("reply-form-" + id);
+      if (form) {
+        form.classList.add("d-none");
+      }
+    });
+  });
+});
+</script>
+
+<script>
+function startEdit(id) {
+  document.getElementById("comment-view-" + id).classList.add("d-none");
+  document.getElementById("comment-edit-" + id).classList.remove("d-none");
+}
+
+function cancelEdit(id) {
+  document.getElementById("comment-view-" + id).classList.remove("d-none");
+  document.getElementById("comment-edit-" + id).classList.add("d-none");
+}
+</script>
+<script>
+function startEditReply(id) {
+    document.getElementById("reply-view-" + id).classList.add("d-none");
+    document.getElementById("reply-edit-" + id).classList.remove("d-none");
+}
+
+function cancelEditReply(id) {
+    document.getElementById("reply-view-" + id).classList.remove("d-none");
+    document.getElementById("reply-edit-" + id).classList.add("d-none");
+}
+</script>
+
+<style>
+  /* ====== MÀU CAM CHO TẤT CẢ NÚT PRIMARY ====== */
+  .btn-primary {
+      background-color: #ff6b1a !important;
+      border-color: #ff6b1a !important;
+      color: #fff !important;
+  }
+
+  .btn-primary:hover {
+      background-color: #ff863d !important;
+      border-color: #ff863d !important;
+      color: #fff !important;
+  }
+
+  .btn-primary:active,
+  .btn-primary:focus {
+      background-color: #e95f11 !important;
+      border-color: #e95f11 !important;
+      color: #fff !important;
+      box-shadow: 0 0 0 0.25rem rgba(255, 107, 26, 0.35) !important;
+  }
+
+  /* ====== NÚT HỦY – TRẮNG NHƯ REDDIT ====== */
+  .btn-light {
+      background-color: #f3f3f3 !important;
+      border: 1px solid #e0e0e0 !important;
+      color: #333 !important;
+  }
+
+  .btn-light:hover {
+      background-color: #ececec !important;
+      color: #000 !important;
+  }
+
+  /* Nút TRẢ LỜI dạng text màu cam, không pill */
+.reply-btn {
+    color: #ff6b1a !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    text-decoration: none !important;
+}
+
+.reply-btn:hover {
+    color: #ff863d !important;
+    text-decoration: underline !important;
+}
+  /* ====== NÚT 3 CHẤM ====== */
+  .dropdown .btn-sm.bg-light {
+      background-color: #fff !important;
+      border: 1px solid #ddd !important;
+  }
+
+  .dropdown-menu .dropdown-item:hover {
+      background-color: #fff3e8 !important; /* cam nhẹ */
+      color: #ff6b1a !important;
+  }
+
+  /* ====== SPACING CHO NÚT HỦY / LƯU ====== */
+  .comment-item .d-flex.gap-2 button {
+      margin-right: 8px;
+  }
+
+  /* ====== NÚT TRẢ LỜI BÊN DƯỚI COMMENT ====== */
+  .reply-btn {
+      margin-top: 6px;
+      font-size: 0.85rem;
+  }
+  /* Nút mũi tên quay lại */
+.btn-back-circle {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffe4d1;   /* cam nhạt pastel */
+    border-radius: 50%;
+    border: none;
+
+    color: #ff6b1a !important;   /* màu cam */
+    text-decoration: none !important;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn-back-circle i {
+    color: #ff6b1a !important;   /* màu cam cho icon */
+}
+
+.btn-back-circle:hover {
+    background-color: #ffd1b3 !important; /* hover cam đậm hơn */
+    text-decoration: none !important;
+}
+
+.btn-back-circle:focus,
+.btn-back-circle:active {
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: #ffbe99 !important;
+}
+
+</style>
+{% endblock %}

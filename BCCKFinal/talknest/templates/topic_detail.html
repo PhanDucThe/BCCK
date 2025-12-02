@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<style>
+/* ============== LAYOUT ============== */
+.content {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Banner */
+.topic-banner img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Avatar */
+.topic-avatar {
+    position: absolute;
+    bottom: -35px;
+    left: 25px;
+}
+.topic-avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+}
+
+/* Topic name */
+.topic-title {
+    margin-left: 130px;
+    margin-top: 10px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #ff4500;
+}
+
+/* Card bài đăng */
+.post-card {
+    background: white;
+    border: 1px solid #f2f2f2;
+    padding: 20px;
+    border-radius: 16px;
+}
+.post-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+    transition: .2s;
+}
+
+/* Sidebar card */
+.sidebar-card {
+    background: #fffaf3;
+    border-radius: 18px;
+    border: 1px solid #ffefd9;
+    padding: 20px;
+}
+
+/* Nút cam */
+.btn-orange {
+    background: #ff6b1a !important;
+    color: white !important;
+    border: none !important;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 12px;
+}
+.btn-orange:hover {
+    background: #e65c00 !important;
+}
+
+/* Vote */
+.btn-vote {
+    border: 1px solid #ff6b1a !important;
+    color: #ff6b1a !important;
+    background: white !important;
+    border-radius: 999px;
+    padding: 6px 12px;
+}
+.btn-vote:hover {
+    background: #ffe3d1 !important;
+}
+
+/* Comment */
+.btn-comment {
+    border: 1px solid #ff6b1a !important;
+    color: #ff6b1a !important;
+    border-radius: 999px;
+}
+.btn-comment:hover {
+    background: #ffe3d1 !important;
+}
+
+/* ===== TalkNest Orange Modal Style ===== */
+.tn-modal {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #ff6b1a20;
+}
+
+.tn-modal-header {
+  background: #fff3ec;
+  border-bottom: 1px solid #ffe1d1;
+}
+
+.tn-modal-header h5 {
+  font-weight: 700;
+  color: #ff6b1a;
+}
+
+.tn-close {
+  filter: brightness(0) saturate(0);
+}
+
+.tn-modal-body {
+  font-size: 1rem;
+  color: #444;
+  padding: 20px 24px;
+}
+
+.tn-topic-name {
+  color: #ff6b1a;
+}
+
+.tn-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #ffe1d1;
+  padding: 15px 24px;
+}
+
+.tn-btn-secondary {
+  background: #ffe1d1;
+  color: #ff6b1a;
+  border-radius: 10px;
+  padding: 8px 20px;
+  font-weight: 600;
+  border: none;
+}
+.tn-btn-secondary:hover {
+  background: #ffd2bc;
+}
+
+.tn-btn-danger {
+  background: #ff6b1a;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 20px;
+  font-weight: 600;
+  border: none;
+}
+.tn-btn-danger:hover {
+  background: #e65c00;
+}
+
+/* ====== REPORT BUTTON ====== */
+.btn-report {
+    border: none;
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+    background: #ff6b1a;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.btn-report:hover {
+    background: #ff8533;
+}
+.btn-report-submit {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: #ff6b1a;
+    color: #fff;
+    cursor: pointer;
+}
+.btn-report-submit:hover {
+    background: #ff8533;
+}
+</style>
+
+<div class="topic-banner position-relative mb-4">
+
+    {% if topic.banner %}
+        <img src="{{ topic.banner.url }}">
+    {% else %}
+        <div style="height:200px; background:#f5f5f5; border-radius:16px;"
+             class="d-flex justify-content-center align-items-center text-muted">
+             Chưa có banner
+        </div>
+    {% endif %}
+
+    <div class="topic-avatar">
+        {% if topic.logo %}
+            <img src="{{ topic.logo.url }}">
+        {% else %}
+            <div style="
+                width:80px; height:80px; border-radius:50%;
+                background:#ddd; display:flex; align-items:center;
+                justify-content:center; font-size:26px; font-weight:700;
+                border:4px solid #fff;">
+                {{ topic.name|slice:":1" }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<h1 class="topic-title">{{ topic.name }}</h1>
+
+<div class="row mt-5">
+
+    <div class="col-md-8">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-semibold">Bài đăng trong chủ đề</h5>
+
+            {% if user.is_authenticated %}
+            <a href="{% url 'create_post' %}?topic={{ topic.topic_id }}"
+               class="btn btn-orange btn-sm">+ Tạo bài đăng</a>
+            {% endif %}
+        </div>
+
+        {% if posts %}
+            {% for post in posts %}
+  {% include "components/post_card.html" with post=post %}
+
+        <div class="modal fade" id="deletePostModal{{ post.id }}" tabindex="-1"
+             aria-labelledby="deletePostLabel{{ post.id }}" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+              <div class="modal-header bg-light border-0">
+                <h5 class="modal-title fw-bold">Xóa bài viết</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+
+              <div class="modal-body text-center">
+                <p>Bạn có chắc chắn muốn xóa bài viết này không?</p>
+              </div>
+
+              <div class="modal-footer border-0 justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <form method="POST" action="{% url 'delete_post' post.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger px-4">Xóa</button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        {# 🚨 LỖI CŨ ĐÃ XẢY RA TẠI ĐÂY #}
+      {% endfor %}
+      {% else %}
+        <p class="text-muted">Chưa có bài viết nào trong cộng đồng này.</p>
+      {% endif %}
+    </div>
+
+    <div class="col-md-4">
+        <div class="sidebar-card shadow-sm">
+
+            <h5 class="fw-bold">{{ topic.name }}</h5>
+            <p class="text-muted">{{ topic.description }}</p>
+
+            <p class="small text-muted">
+                {{ topic.total_members }} thành viên<br>
+                Tạo ngày: {{ topic.created_at|date:"d/m/Y" }}<br>
+                Người tạo: {{ topic.created_by.username }}
+            </p>
+
+            {% if request.user == topic.created_by %}
+                <a href="{% url 'edit_topic' topic.topic_id %}"
+                   class="btn btn-orange w-100 mt-2">Chỉnh sửa chủ đề</a>
+            {% endif %}
+            {% if request.user == topic.created_by %}
+                <button class="btn btn-danger w-100 mt-3"
+                    style="background:#ff6b1a; border:none;"
+                    data-bs-toggle="modal"
+                    data-bs-target="#deleteTopicModal">
+                  Xóa chủ đề
+                </button>
+
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                {% if is_member %}
+                    <button class="btn btn-outline-danger w-100 mt-3">Rời chủ đề</button>
+                {% else %}
+                    <button class="btn btn-danger w-100 mt-3">Tham gia</button>
+                {% endif %}
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="deleteTopicModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content tn-modal">
+
+      <div class="modal-header tn-modal-header">
+        <h5 class="modal-title">Xóa topic</h5>
+        <button type="button" class="btn-close tn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body tn-modal-body">
+        Bạn có chắc chắn muốn xóa topic
+        <b class="tn-topic-name">{{ topic.name }}</b>?
+        <br>
+        <span class="text-danger fw-bold">Hành động này không thể hoàn tác.</span>
+      </div>
+
+      <div class="modal-footer tn-modal-footer">
+        <button type="button" class="btn tn-btn-secondary" data-bs-dismiss="modal">Hủy</button>
+
+        <form method="POST" action="{% url 'delete_topic' topic.topic_id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn tn-btn-danger">Xóa</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}"

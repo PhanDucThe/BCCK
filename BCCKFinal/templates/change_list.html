@@ -1,0 +1,54 @@
+{% extends "admin/change_list.html" %}
+
+{% block content_title %}
+  <h1>User profiles</h1>
+{% endblock %}
+
+{% block content %}
+  {# 3 cái thẻ thống kê nhỏ #}
+  <div style="
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+      margin-bottom:16px;
+  ">
+    <div style="
+        padding:12px 16px;
+        border-radius:10px;
+        background:#f5f5ff;
+        border:1px solid #d0d4ff;
+        min-width:200px;
+    ">
+      <div style="font-size:13px; color:#555;">Total users</div>
+      <div style="font-size:22px; font-weight:700;">{{ total_users }}</div>
+    </div>
+
+    <div style="
+        padding:12px 16px;
+        border-radius:10px;
+        background:#fff5f5;
+        border:1px solid #ffd0d0;
+        min-width:200px;
+    ">
+      <div style="font-size:13px; color:#555;">Users with reports</div>
+      <div style="font-size:22px; font-weight:700; color:#b45309;">
+        {{ reported_users }}
+      </div>
+    </div>
+
+    <div style="
+        padding:12px 16px;
+        border-radius:10px;
+        background:#00000005;
+        border:1px solid #e5e7eb;
+        min-width:200px;
+    ">
+      <div style="font-size:13px; color:#555;">Banned users</div>
+      <div style="font-size:22px; font-weight:700; color:#dc2626;">
+        {{ banned_users }}
+      </div>
+    </div>
+  </div>
+
+  {{ block.super }}
+{% endblock %}

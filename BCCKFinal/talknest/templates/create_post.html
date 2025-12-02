@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<style>
+  body {
+    background: #f7f8fa;
+  }
+
+  .create-post-container {
+    max-width: 700px;
+    margin: 5px auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px 26px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  }
+
+  h2 {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  .create-post-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 15px;
+  }
+
+  .create-post-tabs button {
+    background: none;
+    border: none;
+    font-weight: 600;
+    color: #666;
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .create-post-tabs button.active {
+    color: #0d6efd;
+    border-bottom: 3px solid #0d6efd;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    color: #333;
+  }
+
+  .form-control {
+    border-radius: 6px;
+    padding: 4px 8px;
+    border: 1px solid #dcdfe3;
+    font-size: 0.85rem;
+    box-shadow: none;
+    transition: all 0.2s ease;
+  }
+
+  .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.1rem rgba(13, 110, 253, 0.15);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ff4500);
+    border: none;
+    padding: 8px 22px;
+    font-weight: 600;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  .btn-secondary {
+    background: #e5e7eb;
+    border: none;
+    color: #333;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .tab-content {
+    margin-top: 10px;
+  }
+
+  .cke_chrome {
+    border-radius: 8px !important;
+    border-color: #e0e0e0 !important;
+  }
+
+  .cke_contents {
+    height: 100px !important;
+  }
+
+  .cke_top {
+    background: #fafbfc !important;
+    border-bottom: 1px solid #e3e3e3 !important;
+  }
+</style>
+
+<div class="create-post-container">
+  <h2 class="mb-3 fw-bold">Tạo bài viết</h2>
+
+  <div class="create-post-tabs">
+    <button type="button" class="tab-btn active" data-tab="text">Text</button>
+    <button type="button" class="tab-btn" data-tab="media">Images & Video</button>
+    <button type="button" class="tab-btn" data-tab="link">Link</button>
+  </div>
+
+  {# 💥 SỬA: THÊM id="post-form" VÀO FORM #}
+  <form method="POST" enctype="multipart/form-data" id="post-form">
+    {% csrf_token %}
+    {{ form.media }}
+      {% if form.errors %}
+<div class="alert alert-danger mt-3">
+    <strong>Form lỗi:</strong>
+    <pre>{{ form.errors }}</pre>
+</div>
+{% endif %}
+
+{# 🔑 KHỐI CHỦ ĐỀ ĐÃ SỬA #}
+{% if topic %}
+
+    {# 1. HIỂN THỊ TÊN CHỦ ĐỀ BỊ KHÓA #}
+    <div class="form-group mb-3">
+        <label>Chủ đề</label>
+        <input type="text" class="form-control" value="{{ topic.name }}" readonly>
+    </div>
+
+    {# 2. TRƯỜNG ẨN BẮT BUỘC ĐỂ GỬI ID KHI CÓ FILE #}
+    <input type="hidden" name="topic" value="{{ topic.pk }}">
+
+{% else %}
+    {# 3. HIỂN THỊ TRƯỜNG CHỌN CHỦ ĐỀ KHI TẠO TỪ TRANG CHỦ #}
+    <div class="form-group mb-3">
+      <label>Chọn chủ đề</label>
+      {{ form.topic }}
+    </div>
+{% endif %}
+
+    <div class="form-group mb-3">
+      <label for="title">Tiêu đề</label>
+      {{ form.title }}
+    </div>
+
+    {# 💥 SỬA: DI CHUYỂN KHUNG NỘI DUNG CKEDITOR RA NGOÀI CÁC TAB #}
+    <div class="form-group mb-3">
+        <label for="content">Nội dung</label>
+        {{ form.content }}
+    </div>
+
+
+    <div class="tab-content" id="tab-text">
+      {# Giữ trống, hoặc nếu bạn muốn nhập text không dùng CKEditor thì thay vào đây #}
+      {# Hiện tại, chúng ta giữ trống vì CKEditor đã nằm bên ngoài #}
+    </div>
+
+    <div class="tab-content d-none" id="tab-media">
+      <label>Chèn ảnh hoặc video</label>
+      <input type="file" name="media_file" accept="image/*,video/*" class="form-control">
+      <small class="text-muted">Bạn có thể chọn một ảnh hoặc video từ máy.</small>
+    </div>
+
+    <div class="tab-content d-none" id="tab-link">
+      <label for="link">Chèn link</label>
+      <input type="url" name="link" class="form-control" placeholder="https://example.com">
+    </div>
+
+    {# 💥 SỬA: THÊM NÚT LƯU NHÁP VÀ TRƯỜNG ẨN #}
+    <div class="d-flex justify-content-end gap-3 mt-4">
+
+      {# 💥 TRƯỜNG ẨN XÁC ĐỊNH HÀNH ĐỘNG SUBMIT #}
+      <input type="hidden" name="action_type" id="action-type" value="publish">
+
+      {# 1. NÚT HỦY (Quay lại trang trước, không submit form) #}
+      <button type="button"
+              class="btn btn-secondary"
+              onclick="window.history.back()">
+          Hủy
+      </button>
+
+      {# 2. NÚT LƯU NHÁP #}
+      <button type="button"
+              class="btn btn-secondary me-3"
+              style="background: #e5e7eb; color: #333;"
+              onclick="document.getElementById('action-type').value='draft'; document.getElementById('post-form').submit();">
+          Lưu nháp
+      </button>
+
+      {# 3. NÚT ĐĂNG BÀI #}
+      <button type="submit" class="btn btn-primary">Đăng bài</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // --- Xử lý chuyển tab ---
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+  let currentTab = 'text';
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      contents.forEach(c => c.classList.add('d-none'));
+      document.querySelector(`#tab-${btn.dataset.tab}`).classList.remove('d-none');
+      currentTab = btn.dataset.tab;
+    });
+  });
+
+  // --- Ghi nhớ tab hiện tại khi submit ---
+  document.querySelector('#post-form').addEventListener('submit', function (e) {
+    // Nếu là Đăng bài, gắn tab hiện tại vào URL (cho trường hợp reload lỗi)
+    if (document.getElementById('action-type').value === 'publish') {
+         this.action = `${this.action.split('?')[0]}?tab=${currentTab}`;
+    }
+  });
+
+  // --- Khi reload do lỗi, vẫn giữ tab cũ ---
+  const urlParams = new URLSearchParams(window.location.search);
+  const errorTab = urlParams.get('tab');
+  if (errorTab) {
+    const activeTab = document.querySelector(`[data-tab="${errorTab}"]`);
+    if (activeTab) activeTab.click();
+  }
+</script>
+{% endblock %}

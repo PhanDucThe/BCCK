@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="trending-content-wrapper"> {# Dùng wrapper mới để dễ dàng tùy chỉnh padding/margin #}
+
+    <h2 class="fw-bold mb-4" style="color: #ff6b1a;">🔥 Bài viết đang thịnh hành</h2>
+    <p class="text-muted mb-4">Các bài viết nổi bật dựa trên lượt tương tác gần đây.</p>
+
+    {% if posts %}
+        {# 💥 BỐ CỤC NỘI DUNG VÀ SIDEBAR TRỐNG #}
+        <div class="row">
+
+            {# CỘT TRÁI: BÀI VIẾT (8 Cột trên desktop) #}
+            <div class="col-lg-8">
+                {% for post in posts %}
+                    {# 🔑 KỸ THUẬT BỌC THẺ: Sử dụng thẻ A toàn bộ để chuyển hướng #}
+                    <a href="{% url 'post_detail' post.id %}"
+                       class="d-block text-decoration-none text-dark"
+                       style="cursor: pointer;">
+
+                        {# ✅ QUAN TRỌNG: ĐẢM BẢO post_card_home.html KHÔNG CÓ ONCLICK CỦA NÓ NỮA #}
+                        {# Nếu post_card_home.html đã có ONCLICK, HÃY XÓA NÓ ĐI ĐỂ TRÁNH XUNG ĐỘT/LỖI #}
+                        {% include 'components/post_card_home.html' with post=post %}
+                    </a>
+                {% endfor %}
+            </div>
+
+            {# CỘT PHẢI: SIDEBAR THÔNG TIN (4 Cột trên desktop) #}
+            <div class="col-lg-4 d-none d-lg-block">
+                {# 🔑 ĐÃ CHỈNH SỬA: Thêm màu sắc và box-shadow nổi bật cho Sidebar #}
+                <div class="sidebar-card p-3 rounded-3 shadow-md"
+                     style="background-color: #fff3e8; border: 1px solid #ff6b1a20;">
+
+                    <h5 class="fw-bold text-danger mb-3" style="color: #ff6b1a !important;">
+                        Thông tin Thịnh hành
+                    </h5>
+                    <p class="small text-muted">
+                        <i class="fa-solid fa-chart-line me-2 text-primary"></i>
+                        Các bài viết ở đây được xếp hạng dựa trên công thức tương tác và bình luận gần đây.
+                    </p>
+                    <p class="small text-muted mb-0">
+                        <i class="fa-solid fa-tag me-2 text-primary"></i>
+                        Tham gia các chủ đề để tìm nội dung phù hợp.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    {% else %}
+        <div class="text-center p-5 bg-white rounded-3 shadow-sm">
+            <i class="fa-solid fa-fire-extinguisher fa-3x mb-3 text-muted"></i>
+            <p class="lead">Hiện tại chưa có bài viết nào đang thịnh hành.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

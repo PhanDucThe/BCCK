@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+{% load static %}
+<head>
+    <link rel="stylesheet" href="{% static 'profile_menu.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TalkNest</title>
+
+    <!-- CSS -->
+    <link rel="icon" type="image/png" href="{% static 'talknest/images/logo.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+    <link rel="stylesheet" href="{% static 'post.css' %}">
+    <script src="{% static 'profile_menu.js' %}"></script>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<div id="toast-message"
+     style="
+         position: fixed;
+         bottom: 20px;
+         left: 50%;
+         transform: translateX(-50%);
+         background: #ff6f00;
+         color: white;
+         padding: 12px 25px;
+         border-radius: 12px;
+         font-size: 15px;
+         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+         opacity: 0;
+         pointer-events: none;
+         transition: opacity 0.3s ease;
+         z-index: 9999;
+     ">
+</div>
+
+<body>
+ <!-- SHARE MODAL - đặt ngay trước thẻ đóng body -->
+    <div id="shareModal" class="share-modal d-none">
+        <div class="share-box rounded p-3">
+            <h6 class="fw-bold mb-2">Chia sẻ bài viết</h6>
+
+            <div class="share-options d-flex gap-3 mb-3">
+                <a id="shareFb" target="_blank"><i class="fa-brands fa-facebook fa-2x"></i></a>
+                <a id="shareZalo" target="_blank"><img src="/static/img/zalo.png" width="28"></a>
+                <a id="shareX" target="_blank"><i class="fa-brands fa-x-twitter fa-2x"></i></a>
+            </div>
+
+            <div class="copy-box d-flex">
+                <input id="shareLink" class="form-control" readonly>
+                <button onclick="copyShareLink()" class="btn btn-primary ms-2">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS SHARE -->
+    <script src="{% static 'js/share.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<header class="navbar">
+  <button id="toggle-sidebar" class="toggle-btn">
+    <span class="material-icons">menu</span>
+  </button>
+
+  <div class="logo">
+    <img src="{% static 'talknest/images/logo.png' %}" alt="TalkNest Logo">
+  </div>
+
+  <div class="search-box">
+    <form id="search-form" method="get" action="{% url 'search_results' %}">
+        <input type="text" name="q" class="search-input" placeholder="Tìm kiếm trong TalkNest">
+        <div class="search-buttons">
+          <button type="submit" class="btn-search">Tìm kiếm</button>
+          <button type="button" class="btn-advanced"
+            onclick="window.location.href='{% url 'search_advanced' %}'">
+            Tìm nâng cao...
+          </button>
+        </div>
+    </form>
+  </div>
+
+   <div class="auth-buttons">
+    {% if user.is_authenticated %}
+      <button class="btn-icon create" onclick="window.location.href='{% url 'create_post' %}'">
+        <span class="material-icons">add_box</span>
+      </button>
+
+<a href="{% url 'notifications_list' %}" class="notif-link" aria-label="Thông báo">
+  <span id="bell-icon" class="material-icons">
+    {% if notification_unread_count %}notifications{% else %}notifications_none{% endif %}
+  </span>
+
+  {% if notification_unread_count %}
+    <span id="notif-badge" class="notif-badge">
+      {{ notification_unread_count }}
+    </span>
+  {% endif %}
+</a>
+{% include 'profile_menu.html' %}
+
+    {% else %}
+      <a href="{% url 'login' %}"><button class="btn-auth login">Đăng nhập</button></a>
+      <a href="{% url 'register' %}"><button class="btn-auth register">Đăng ký</button></a>
+    {% endif %}
+  </div>
+</header>
+
+
+{% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+
+<!-- MAIN LAYOUT 3 CỘT -->
+<div class="main-layout">
+
+  <!-- Sidebar trái -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="menu">
+      <h4>Trang chủ</h4>
+      <ul>
+        <li><a href="{% url 'home' %}">Trang chủ</a></li>
+        <li><a href="#">Khám phá</a></li>
+      </ul>
+
+      <h4>Bảng tin</h4>
+      <ul>
+        <li><a href="{% url 'create_post' %}">Tạo bảng tin</a></li>
+        <li><a href="{% url 'trending_posts' %}">Xu hướng</a></li>
+      </ul>
+
+      <h4>Cộng đồng</h4>
+      <ul>
+        <li><a href="{% url 'topic_list' %}">Tất cả Chủ đề</a></li>
+        <li><a href="{% url 'create_topic' %}">Tạo Chủ đề</a></li>
+      </ul>
+
+      <h4>Tài nguyên</h4>
+      <ul>
+        <li><a href="{% url 'about' %}">Giới thiệu</a></li>
+        <li><a href="{% url 'contact' %}">Liên hệ</a></li>
+        <li><a href="{% url 'quytac' %}">Quy tắc</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Nội dung chính -->
+
+      <main class="content">
+        {% block content %}
+        {% endblock %}
+      </main>
+
+      <!-- Cột phải: Trending post (nội dung thôi, không phải button) -->
+  <aside class="right-sidebar">
+    <div class="trending-box">
+      <div class="trending-title">🔥 Trending post</div>
+      <ul>
+        {% for post in trending_posts %}
+      <li>
+        {% if post.topic %}
+          <a href="{% url 'topic_detail' post.topic.topic_id %}">
+            {{ post.title }}
+          </a>
+        {% else %}
+          <a href="{% url 'post_detail' post.id %}">
+            {{ post.title }}
+          </a>
+        {% endif %}
+        <span class="trending-upvote"> ({{ post.upvotes_count }} up)</span>
+      </li>
+        {% empty %}
+          <li>Chưa có bài viết nổi bật.</li>
+        {% endfor %}
+
+      </ul>
+    </div>
+  </aside>
+</div> ```
+
+
+
+
+<script>
+  const toggleButton = document.getElementById("toggle-sidebar");
+  const sidebar = document.getElementById("sidebar");
+  toggleButton.addEventListener("click", () => sidebar.classList.toggle("collapsed"));
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".btn-vote").forEach(button => {
+        button.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const form = this.closest("form");
+            const url = form.action;
+            const value = this.value;
+
+            const formData = new FormData();
+            formData.append("value", value);
+            formData.append("csrfmiddlewaretoken",
+                form.querySelector("[name=csrfmiddlewaretoken]").value
+            );
+
+            fetch(url, {
+                method: "POST",
+                headers: {"X-Requested-With": "XMLHttpRequest"},
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+
+                form.querySelector(".btn-like span").innerText = data.upvotes;
+                form.querySelector(".btn-dislike span").innerText = data.downvotes;
+
+                fetch("/trending-partial/")
+                    .then(r => r.text())
+                    .then(html => {
+                        document.querySelector("#trending-box").innerHTML = html;
+                    });
+            });
+        });
+    });
+
+});
+</script>
+<script src="{% static 'talknest/save.js' %}"></script>
+<script src="{% static 'share.js' %}"></script>
+</body>
+</html>
